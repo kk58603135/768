@@ -1,0 +1,2961 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LDI / BMI 料號查詢系統</title>
+
+  <!-- ── 加到主畫面（手機 App 化）相關設定 ── -->
+  <!-- iOS Safari：加入主畫面時的圖示與顯示模式 -->
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAVZElEQVR4nO3dPZJrV9XH4X1dBHZMUcUMGI4JiWAMkBORwxh4I0J7OMyAKgZgMr/BLbnVarU+jvbHWns9T85FLZ26/9/ZR7f9pTHM93//6efVrwEgux//8t2X1a9hR97UFxl5gHXEwXHeuCcYe4D4RMFjvEk3GHyA/ATBdd6UMwYfYH+C4Kvyb4LRB6ircgyU/cENPwAnFUOg1A9s9AG4p0oMlPghDT8Az9o9BLb+4Qw/AK/aNQS2/KEMPwC97RYCW/0whh+A0XYJgS1+CMMPwGzZQyD1izf8AKyWNQS+Wf0CjjL+AESQdY/SVUvWNxqA/WU6DUh1AmD8AYgs006lKJVMbygAtBb/NCD8CYDxByCj6PsVOgCiv3kAcEvkHQt5PBH5DQOAI6I9Egh3AmD8AdhRtH0LFQDR3hwA6CnSzoUJgEhvCgCMEmXvlj+PiPJGAMBsK78XsPQEwPgDUNnKHVwWAMYfANbt4ZIAMP4A8GbFLk4PAOMPAB/99M/vp+7j1AAw/gDw0b9+/YfW2twImBYAxh8APjqN/8msCJgSAMYfAD66HP+TGREwPACMPwB89Nn4n4yOgDC/CRAAqrg3/jMMDQB3/wDw3jPjP/IUYFgAGH8AeO/Inf+oCBgSAMYfAN575dh/RAR0DwDjDwDv9Xjm3zsCfAkQAAaK8IW/a7oGgLt/AHjTe/x7ngJ0CwDjDwBvRt3594qALgFg/AHgzehj/x4R4DsAANBR1Gf+l14OAHf/APDVzPF/9RTgpQAw/gDw1Yo7/1ciwCMAAHhRlmP/c4cDwN0/AKwf/6OnAIcCwPgDwPrxPzkSAR4BAMABUcb/qKcDwN0/ANVFHP9nTwGcAADAEyKO/xFPBYC7fwAqiz7+z5wCOAEAgAdEH/9nPRwA7v4BqCrT+D96CuAEAABuyDT+z3goANz9A1BR1vF/5BTACQAAXJF1/B91NwDc/QNQzQ7jf+8UwAkAAJzZYfwfcTMA3P0DUMlu43/rFMAJAAC0/cb/HgEAQHnVxr+1GwHg+B+ACnYf/88eAzgBAKCs3cf/lqsB4O4fgN1VGv9rpwBOAAAop9L4f0YAAFCK8f/qQwA4/gdgV5XH//IxgBMAAEqoPP7XCAAAtmf8PxIAAGzN+F/3LgA8/wdgJ8b/vfPvATgBAGBLxv82AQDAdoz/fQIAgK0Y/8f8EgCe/wOQnfG/7/Q9ACcAAGzB+D9HAACQnvF/ngAAIDXjf4wAACAt43/cl9Z8ARCAfIz/a5wAAJCO8X+dAAAgFePfhwAAIA3j348AACAF49+XAAAgPOPfnwAAIDTjP8Y3/gkgAFEZ/3GcAAAQkvEfSwAAEI7xH08AABCK8Z9DAAAQhvGfRwAAEILxn0sAALCc8Z9PAACwlPFfQwAAsIzxX0cAALCE8V9LAAAwnfFfTwAAMJXxj0EAADCN8Y9DAAAwhfGPRQAAMJzxj0cAADCU8Y9JAAAwjPGPSwAAMITxj00AANCd8Y9PAADQlfHPQQAA0I3xz0MAANCF8c9FAADwMuOfjwAA4CXGPycBAMBhxj8vAQDAIcY/NwEAwNOMf34CAICnGP89CAAAHmb89yEAAHiI8d+LAADgLuO/HwEAwE3Gf08CAIBPGf99CQAArjL+exMAAHxg/PcnAAB4x/jXIAAA+IXxr0MAANBaM/7VCAAAjH9BAgCgOONfkwAAKMz41yUAAIoy/rUJAICCjD8CAKAY409rAgCgFOPPiQAAKML4c04AABRg/LkkAAA2Z/y5RgAAbMz48xkBALAp488tAgBgQ8afewQAwGaMP48QAAAbMf48SgAAbML48wwBALAB48+zBABAcsafIwQAQGLGn6MEAEBSxp9XCACAhIw/r/rV6hcAPOeHP3/b7c/6/T/+1+3PYh7jTw8CAILpOfCv/n8JhHiMP70IAFho5tgfce31iYJ1jD89CQCYKPrgP+LyZxAEcxh/ehMAMNgOo3/L+c8nBsYw/owgAGCA3Uf/M2KgP+PPKAIAOqk6+p8RA68z/owkAOBFhv++03skBB5n/BlNAMABRv8YpwKPMf7MIADgCYa/H6cC1xl/ZhEA8ADDP44QeGP8mUkAwA2Gf57qIWD8mU0AwBWGf52KIWD8WUEAwJkMw/+b3/7ub73+rP/+599/7fVn9VYlBIw/q3z5/u8//bz6RUAEkca/58gfFSkOdo0A489KAoDyIgx/hMG/J0IQ7BQCxp/VBABlrRz+DIN/z8ogyB4Cxp8IBAAlrRj/HUb/MytiIGsEGH+iEACUM3P8dx79z8yMgWwRYPyJRABQhuGfSwi8Z/yJRgBQwozxN/qfmxEDkSPA+BORAGB7o8ff8D9udAhEjADjT1QCgG0Z/riqhIDxJzIBwJZGjr/h72dkCKyOAONPdAKA7Ywaf8M/zqgQWBUBxp8Mvln9AqAn45/TqPd3xe97MP5k4QSAbYz4y97wzzfiNGDWSYDxJxMBwBZ6j7/hX693CIyOAONPNh4BkJ7x31Pvz2Hk4wDjT0YCgNSM/94yRIDxJyuPAEir51/mhj++no8Eej0OMP5k5gSAlIx/PT0/px7Xj/EnOwFAOsa/rigRYPzZgUcApNJr/A1/fr0eCTz7OMD4swsnAKRh/DnX63N85roy/uxEAJCC8eeamRFg/NmNACA8488tMyLA+LMjAUBoxp9HjIwA48+uBADbM/41jPicjT87EwCE1ePu3/jX0uPzPl13xp/dCQBCMv4c1TMCYGcCgHCMP6/q8fl/+8cfOrwSiEsAsB3jT2uuA7hHABDKq3f//tLn3KvXg1MAdiYACMP4M4IIgOsEACH40hWRiQB2JADYgrt/bnF9wEcCgOUc/TODRwHwngAgNePPM1wv8EYAsJRn/2TiFICdCACWcfTPCh4FwFcCgJSMP69w/YAAYJFX7v795U0Pr1xHTgHYgQAAgIIEANO5+ycKpwBUJgAAoCABwFTu/onGKQBVCQBSMP6M5PqiIgHANH7pDztyCkBWAoDw3J0xg+uMagQAU7j7Z2dOAchIABCauzJmcr1RiQAAgIIEAMMdPf53N8YKR687jwHIRgAAQEECgKHc/ZORUwAqEAAAUJAAAICCBADDOP4nM48B2J0AAICCBAChuPsnEtcjOxMADOFX/1KZxwBkIAAAoCABQBiOW4nIdcmuBADdOf4HjwGITwAAQEECgBAcsxKZ65MdCQAAKEgA0JXn//DG9wCITAAAQEECgOU8XyUD1ym7EQAAUJAAAICCBADd+AIgfOSLgEQlAFjKc1Uycb2yEwEAAAUJAAAoSAAAQEECAAAKEgAAUJAAAICCBABdHPkdAP5JFRkduW79LgAiEgAAUJAAAICCBAAAFCQAAKAgAQAABQkAAChIAABAQQIAAAoSAABQkAAAgIIEAAAUJAAAoCABAAAFCQAAKEgAAEBBAgAAChIAAFCQAACAggQAXfz+H/97+n/z3//8+68DXgoMdeS6/d///X7AK4HXCAAAKEgAAEBBAgAAChIAAFCQAACAggQAABQkAFjKPwUkE9crOxEAdHPkdwHA7vwOAKISAABQkAAAgIIEAMt5rkoGrlN2IwAAoCABQFe+CAhvfAGQyAQAABQkAAjB81Uic32yIwEAAAUJALrzPQDw/J/4BABhOGYlItcluxIAAFCQAGAIjwGozPE/GQgAQnHcSiSuR3YmAACgIAHAMEcfA7jrIoKj16Hjf7IQAABQkAAAgIIEAEN5DEBGjv+pQAAAQEECgOGcApCJu3+qEAAAUJAAIDSnAMzkeqMSAcAUfjUwO3P8T0YCgPDclTGD64xqBADTOAVgR+7+yUoAkIK7M0ZyfVGRAGCqV04B/CXNCK9cV+7+yUwAAEBBAoDpnAIQhbt/KhMAAFCQAGAJpwCs5u6f6gQAKYkAXuH6AQHAQq/+XgB/iXPEq9eNu392IQBYyi8HIhPjz04EAKk5BeAZrhd4IwBYzqMAZnD0D+8JALYgArjF9QEfCQBC8F0AInP3z44EAGF4FMAIjv7hOgFAKCKAnow/fE4AsB0RQGuuA7hHABBOj+8D+Mu/Np8/3CcACEkEcFTPz/3bP/7Q64+CcAQAYYkAnjXi8xYB7EoAsD0RUMPIz1kEsCMBQGi9fj+ACNjbjM9XBLAbAUB4IoBbZn6uIoCdCABSEAFcs+LzFAHsQgCQhgjg3MrPUQSwgy/f//2nn1e/CHjGD3/+ttuf9Zvf/u5v3f4wpogUcH5TIJk5ASCdnv/hoEhjwn3RPi8nAWQmAEhJBNQT9XMSAWTlEQCp9Xwc0JpHAhFFHf5LHgeQjRMAUut5EtBanrGpItPn4SSAbAQA6YmAPWX8HEQAmXgEwDZ6Pw5ozSOBFTIO/yWPA8hAALCVERHQmhCYYYfhPycCiM4jALbS+3HAyW7jFM2O76/HAUTnBIAtjToJaM1pQE87Dv8lJwFEJQDY1sgIaE0IvKLC8J8TAUQkANieEIij2vCfEwFEIwAoYXQEtCYEbqk8/OdEAJEIALb3r1//obU290tZYsDof0YEEIUAYGun8T8nBMaaOfznY5rpW/cigAgEANu6Nv4nK8Zi5xhYcbd/bURFADxOALClW+N/snIsdoiBlUf8t8ZTBMBjBADbeWT8z0UYjAxBEOGZ/qODGeEzfZQIYBUBwFaeHf9zkUYjQhBEGPyTIyMZ6fO8RwSwggBgG6+M/0mG0egZB5FG/jOvjGOGz/NEBDCbAGALPcb/XKbh2FWvQcz0WYoAZhIApNd7/M9lGo9djBjBTJ+jCGAWAUBqI8f/XKYByWr08GX6DEUAMwgA0po1/ucyjUgWM8cu0+cnAhhNAJDSivE/l2lIolo1cJk+OxHASAKAdFaP/6VMg7JalEHL9JlFec/YjwAglWjjfy7TqMwWccQyfV4R3z/yEwCkEXn8L2Ual1EyjFamzynD+0kuAoAUMo3/pUwj86qMI5Xp88n4/hKXACC8zON/KdPYPGqHUcr0uezwfhODACC0ncb/mkzDc7LrAGX6LHb9DJhLABDW7uP/mUhDVG1oIr3391T7bOhPABBS1fF/RM+RMiIfiQCqEACEY/xZTQRQwTerXwCcM/5EkGlUM8UKsQgAwjD+RCIC2J0AIATjT0QigJ0JAJYz/kQmAtiVAGAp408GIoAdCQCWMf5kIgLYjQBgCeNPRiKAnQgApjP+ZCYC2IUAYCrjzw5EADsQAExj/NmJCCA7AcAUxp8diQAyEwAMZ/zZmQggKwHAUMafCkQAGQkAhjH+VCICyEYAMITxpyIRQCYCgO6MP5WJALIQAHRl/EEEkIMAoBvjD29EANEJALow/vCRCCAyAcDLjD98TgQQlQDgJcYf7hMBRCQAOMz4w+MyRQA1CAAOMf7wvCwR4BSgBgHA04w/HJclAtifAOApxh9eJwKIQADwMOMP/USPAI8B9icAeIjxh/6iRwB7EwDcZfxhHBHAKgKAm4w/jCcCWEEA8CnjD/OIAGYTAFxl/GE+EcBMAoAPjD+sIwKYRQDwjvGH9SJEQITXwFgCgF8Yf4jDADOaAKC1ZvwhIhHASAIA4w+BrYgA4VGDACjO+EN8BpkRBEBhxh/ymBUBYqMOAVCU8Yd8Ro+z8a9FABRk/CGvUSNt/OsRAMUYf8iv91gb/5oEQCHGH/bRa7SNf12/Wv0CmMP4w35O4/3tH384/L+lLgFQgPGHvZ2P+a0YMPqcEwCbM/5Qi5HnUb4DsDHjD8BnBMCmjD8AtwiADRl/AO4RAJsx/gA8QgBsxPgD8CgBsAnjD8AzBMAGjD8AzxIAyRl/AI4QAIkZfwCOEgBJGX8AXiEAEjL+ALxKACRj/AHoQQAkYvwB6EUAJGH8AehJACRg/AHoTQAEZ/wBGEEABGb8ARhFAARl/AEYSQAEZPwBGE0ABGP8AZhBAARi/AGYRQAEYfwBmEkABGD8AZhNACxm/AFYQQAsZPwBWEUALGL8AVhJACxg/AFYTQBMZvwBiEAATGT8AYhCAExi/AGIRABMYPwBiEYADGb8AYhIAAxk/AGI6psf//Ldl9UvYkfGH4DInAAMYPwBiE4AdGb8AchAAHRk/AHIQgB0YvwByEQAdGD8AchGALzI+AOQ0TetteafAh5j/AHI6Ls//fjFCcBBxh+AzATAAcYfgOwEwJOMPwA7EABPMP4A7OKXAPBFwNuMPwA7+O5PP35pzQnAQ4w/ALsRAHcYfwB2JABuMP4A7OpdAPgewBvjD8BuTs//W3MCcJXxB2B3AuCC8QegAgFwxvgDUMWHAKj6PQDjD8DOzp//t+YEoLVm/AGop3wAGH8AKroaAFUeAxh/ACq4PP5vrfAJgPEHoLJPA2DnUwDjD0AV1+7+Wyt4AmD8AaBYABh/APjqZgDs9BjA+ANQzWfH/60VOQEw/gDw3t0AyH4KYPwBqOjW3X9rm58AGH8AuO6hAMh4CmD8Aajq3t1/a5ueABh/ALjt4QDIcgpg/AGo7JG7/9Y2OwEw/gDwmKcCIPIpgPEHoLpH7/5b2+QEwPgDwHOeDoBopwDGHwCeu/tvLfkJgPEHgGMOBUCEUwDjDwBfPXv339oLJwArI8D4A8BXR8a/tYSPAIw/ALzupQCYfQpg/AHgzdG7/9Y6nADMigDjDwBvXhn/1pI8AjD+ANBXlwAYeQpg/AHgvVfv/lvreAIwIgKMPwC812P8W+v8CKBnBBh/AHiv1/i3FvQ7AMYfAMbqHgCvngIYfwD4qOfdf2uDTgCORoDxB4CPeo9/awMfATwbAcYfAD4aMf6tDf4OwKMRYPwB4KNR499agC8BGn8AmG94ANw6BTD+AHDdyLv/1iadAFyLAOMPANeNHv/WJj4COI8A4w8A180Y/9Zam/qf822ttZ/++f3Ps/8/ASCDWePf2oIvAc784QAgi9n7uORfAYgAAHizYheX/TNAEQAA6/Zw6e8BEAEAVLZyB8MMsC8HAlBFhBvg5b8J8CTCmwEAo0XZuzAB0FqcNwUARoi0c6ECoLVYbw4A9BJt30K9mEu+FwBAdtGG/yTcCcC5qG8aADwi8o6FDoDWYr95APCZ6PsV+sVd8kgAgOiiD/9J+BOAc1neVABqyrRTaV7oJacBAESRafhPUp0AnMv4ZgOwn6x7lPJFX3IaAMBsWYf/JPWLvyQEABgt+/CfbPFDXBICAPS2y/CfbPXDXBICALxqt+E/2fKHuiQEAHjWrsN/svUPd0kIAHDP7sN/UuKHvEYMAHBSZfTPlfuBLwkBgLoqDv9J2R/8GjEAsL/Ko3/Om3CDIADIz+Bf5015giAAiM/gP8ab9CJRALCOsT/u/wF2CFEi2RGNaAAAAABJRU5ErkJggg==">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LDI/BMI查詢">
+
+  <!-- Android Chrome：加到主畫面時的圖示與主題色 -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#08090d">
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: #1b1f33;
+      --surface2: #272c47;
+      --border: #3c4268;
+      --primary: #4f8ef7;
+      --primary-glow: rgba(79,142,247,0.18);
+      --bmi-color: #f7a14f;
+      --bmi-glow: rgba(247,161,79,0.18);
+      --fav-color: #f7c54f;
+      --fav-glow: rgba(247,197,79,0.18);
+      --text: #e8eaf6;
+      --text2: #8c92b8;
+      --success: #4fd1a0;
+      --radius: 14px;
+      --tab-h: 52px;
+      /* ── 陰影系統：用於補強層次感，深色背景下色彩對比有限，靠陰影做視覺分層 ── */
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-sm: 0 2px 6px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-lg: 0 20px 48px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(8,9,13,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px 0;
+    }
+    .header-top {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span.ldi { color: var(--primary); }
+    .logo span.sep { color: var(--text2); margin: 0 2px; }
+    .logo span.bmi { color: var(--bmi-color); }
+    .logo-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+    /* ── Tab Bar ── */
+    .tabs {
+      display: flex; gap: 4px;
+    }
+    .tab {
+      flex: 1;
+      height: var(--tab-h);
+      border: none; cursor: pointer;
+      background: transparent;
+      font-size: 13px; font-weight: 600;
+      color: var(--text2);
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      position: relative;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+    .tab.active-ldi { color: var(--primary); border-color: var(--primary); }
+    .tab.active-bmi { color: var(--bmi-color); border-color: var(--bmi-color); }
+    .tab.active-fav { color: var(--fav-color); border-color: var(--fav-color); }
+    .tab-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 20px;
+      background: var(--surface2);
+    }
+    .tab.active-ldi .tab-badge { background: var(--primary-glow); color: var(--primary); }
+    .tab.active-bmi .tab-badge { background: var(--bmi-glow); color: var(--bmi-color); }
+    .tab.active-fav .tab-badge { background: var(--fav-glow); color: var(--fav-color); }
+
+    /* ── Search Bar ── */
+    .search-wrap {
+      padding: 12px 16px;
+      background: var(--bg);
+      position: sticky; top: 118px; z-index: 100;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm), 0 0 0 3px var(--primary-glow);
+    }
+    #searchInput {
+      flex: 1;
+      background: transparent; border: none; outline: none;
+      font-size: 16px; color: var(--text);
+      padding: 12px 0;
+      caret-color: var(--primary);
+    }
+    #searchInput::placeholder { color: var(--text2); }
+    .search-icon { color: var(--text2); font-size: 18px; flex-shrink: 0; }
+    .clear-btn {
+      background: none; border: none; color: var(--text2);
+      font-size: 18px; cursor: pointer; padding: 0;
+      line-height: 1; display: none;
+    }
+    .clear-btn.visible { display: block; }
+    .stats-bar {
+      font-size: 12px; color: var(--text2);
+      padding: 4px 4px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+    }
+    .copy-all-btn {
+      flex-shrink: 0;
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      align-items: center; gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .copy-all-btn.show { display: inline-flex; }
+    .copy-all-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .copy-all-btn:active { transform: scale(0.96); }
+
+    /* ── BMI Load Panel ── */
+    #bmiLoadPanel {
+      margin: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--bmi-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-md), 0 0 0 1px var(--bmi-glow);
+      display: none;
+    }
+    #bmiLoadPanel.show { display: block; }
+    .load-title { font-weight: 700; color: var(--bmi-color); margin-bottom: 6px; font-size: 15px; }
+    .load-desc { font-size: 13px; color: var(--text2); margin-bottom: 12px; line-height: 1.5; }
+    .load-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 9px 16px; border-radius: 8px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn:active { opacity: .75; }
+    .btn-primary { background: var(--bmi-color); color: #1a0d00; }
+    .btn-secondary { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+
+    /* file input hidden */
+    #fileInput { display: none; }
+
+    /* ── List ── */
+    .list { padding: 0 16px 80px; }
+
+    /* ── Card ── */
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+    }
+    .item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--primary);
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    .item.bmi-item::before { background: var(--bmi-color); }
+    .item:active { transform: scale(.99); box-shadow: var(--shadow-xs); }
+
+    .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-width: 0; }
+    .pn {
+      font-weight: 700; font-size: 17px;
+      color: var(--primary);
+      user-select: all; -webkit-user-select: all;
+      letter-spacing: 0.3px;
+      word-break: break-all;
+      min-width: 0;
+    }
+    .bmi-item .pn { color: var(--bmi-color); }
+    .alias {
+      font-size: 13px; color: var(--text2); text-align: right;
+      flex-shrink: 1; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 45%;
+    }
+    .desc { font-size: 14px; margin: 8px 0 10px; line-height: 1.5; color: var(--text); }
+    .model-badge {
+      display: inline-block;
+      font-size: 12px; font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface2);
+      color: var(--text2);
+      border: 1px solid var(--border);
+    }
+    .bmi-item .model-badge { color: var(--bmi-color); border-color: rgba(247,161,79,0.3); }
+
+    /* ── 卡片右上角控制列：src-tag + 自訂標籤 + 操作鈕，獨立一行避免與標題重疊 ── */
+    .item-topright {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .src-tag {
+      font-size: 10px; font-weight: 800; letter-spacing: .5px;
+      padding: 3px 7px; border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .src-tag.ldi { background: var(--primary-glow); color: var(--primary); }
+    .src-tag.bmi { background: var(--bmi-glow); color: var(--bmi-color); }
+
+    /* ── 自訂料號標籤與操作按鈕 ── */
+    .custom-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 800;
+      padding: 3px 7px; border-radius: 4px;
+      background: rgba(168, 85, 247, 0.18); color: #a855f7;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .item-actions {
+      display: flex; gap: 5px; align-items: center;
+      flex-shrink: 0;
+    }
+    .item-action-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      width: 25px; height: 25px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .item-action-btn:hover { background: var(--border); color: var(--text); transform: translateY(-1px); }
+    .item-action-btn:active { transform: translateY(0); }
+    .item-action-btn.delete-btn:hover {
+      background: rgba(244, 67, 54, 0.2);
+      border-color: #f44336;
+      color: #ff8a80;
+    }
+    .item-action-btn.fav-btn.is-fav {
+      background: rgba(247, 197, 79, 0.18);
+      border-color: #f7c54f;
+      color: #f7c54f;
+    }
+    .item-action-btn.fav-btn:hover {
+      background: rgba(247, 197, 79, 0.18);
+      border-color: #f7c54f;
+      color: #f7c54f;
+    }
+
+    /* ── 編輯/刪除 Modal ── */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(4, 5, 8, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 92%; max-width: 440px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+      padding: 20px;
+    }
+    .modal-overlay.show .modal-card { transform: scale(1); }
+    .modal-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+    .modal-form-group { margin-bottom: 12px; }
+    .modal-form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 5px; }
+    .modal-form-input {
+      width: 100%; padding: 9px 11px; box-sizing: border-box;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .modal-form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .modal-btn {
+      padding: 9px 16px; border-radius: 8px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .modal-btn-cancel { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+    .modal-btn-save { background: var(--primary); color: #0f1117; }
+    .modal-btn-danger { background: #f44336; color: #fff; }
+
+    /* ── 通用 Confirm Dialog ── */
+    .confirm-icon {
+      font-size: 32px; text-align: center; margin-bottom: 10px;
+    }
+    .confirm-text {
+      text-align: center; font-size: 14px; color: var(--text); line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .confirm-text b { color: var(--bmi-color); }
+
+    /* ── 表單欄位錯誤提示 ── */
+    .field-error {
+      color: #ff8a80; font-size: 12px; margin-top: 5px;
+      display: none; align-items: center; gap: 4px;
+    }
+    .field-error.show { display: flex; }
+    .modal-form-input.input-error {
+      border-color: #f44336;
+      box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.15);
+    }
+
+    /* ── 新增料號面板 ── */
+    .admin-panel {
+      margin: 12px 16px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-panel-title {
+      font-size: 15px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .admin-panel-title-label {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .admin-panel-chevron {
+      font-size: 12px; color: var(--text2);
+      transition: transform 0.25s ease;
+      display: flex; align-items: center;
+    }
+    .admin-panel.collapsed .admin-panel-chevron { transform: rotate(-90deg); }
+    .admin-panel-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      margin-top: 14px;
+      opacity: 1;
+      transition: grid-template-rows 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+    }
+    .admin-panel-body > div { overflow: hidden; min-height: 0; }
+    .admin-panel.collapsed .admin-panel-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .admin-type-toggle {
+      display: flex; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .admin-type-option {
+      flex: 1;
+      position: relative;
+    }
+    .admin-type-option input {
+      position: absolute; opacity: 0; pointer-events: none;
+    }
+    .admin-type-label {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text2);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-type-option input:checked + .admin-type-label {
+      border-color: var(--primary);
+      background: var(--primary-glow);
+      color: var(--primary);
+    }
+    .admin-type-option input:checked + .admin-type-label.bmi-type {
+      border-color: var(--bmi-color);
+      background: var(--bmi-glow);
+      color: var(--bmi-color);
+    }
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .admin-form-grid .full-span { grid-column: 1 / -1; }
+    .admin-panel-actions {
+      display: flex; gap: 10px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .admin-btn-primary {
+      padding: 10px 18px;
+      border-radius: 9px; border: none;
+      background: var(--primary);
+      color: #0f1117;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .admin-btn-primary:hover { opacity: 0.88; }
+    .admin-backup-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-backup-label {
+      color: var(--text2); font-size: 12px;
+      margin-right: 2px;
+    }
+    .admin-btn-ghost {
+      padding: 7px 13px;
+      font-size: 13px; font-weight: 600;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.2s;
+    }
+    .admin-btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ── 點擊複製 ── */
+    .pn, .orbotech-pn {
+      cursor: pointer;
+    }
+    .pn:hover, .orbotech-pn:hover {
+      opacity: 0.8;
+      text-decoration: underline dotted;
+    }
+    .copy-tip {
+      position: fixed;
+      background: var(--success);
+      color: #003b29;
+      font-size: 12px; font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      z-index: 10000;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.3s;
+    }
+    .copy-tip.show {
+      opacity: 1;
+      transform: translateY(-8px);
+    }
+
+    /* ── Empty State ── */
+    .empty {
+      text-align: center; padding: 60px 20px;
+      color: var(--text2);
+    }
+    .empty-icon {
+      font-size: 44px; margin-bottom: 14px;
+      opacity: 0.5;
+      filter: grayscale(0.3);
+    }
+    .empty-text { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .empty-sub { font-size: 13px; line-height: 1.6; }
+
+    /* ── 結果截斷提示（超過渲染上限時顯示） ── */
+    .truncate-hint {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin: 4px 0 10px;
+      padding: 14px 16px;
+      background: var(--bmi-glow);
+      border: 1px dashed var(--bmi-color);
+      border-radius: var(--radius);
+    }
+    .truncate-hint-icon { font-size: 20px; line-height: 1; margin-top: 1px; }
+    .truncate-hint-title { font-size: 14px; font-weight: 700; color: var(--bmi-color); margin-bottom: 3px; }
+    .truncate-hint-sub { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+    .bmi-extra {
+      display: flex; align-items: baseline; gap: 8px;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    .bmi-label {
+      color: var(--text2);
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .4px;
+      flex-shrink: 0; min-width: 80px;
+    }
+    .bmi-val { color: var(--text); }
+    .orbotech-pn { color: var(--bmi-color); font-weight: 600; }
+
+    /* ── FRU 分類篩選列 ── */
+    #fruFilter {
+      display: none;
+      padding: 8px 16px 4px;
+      background: var(--bg);
+      position: sticky; top: 162px; z-index: 99;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #fruFilter.show { display: flex; gap: 8px; }
+    #fruFilter::-webkit-scrollbar { display: none; }
+    .fru-chip {
+      flex-shrink: 0;
+      padding: 6px 14px; border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text2);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .fru-chip:active { opacity: .75; }
+    .fru-chip.active {
+      background: var(--bmi-glow);
+      border-color: var(--bmi-color);
+      color: var(--bmi-color);
+    }
+    .fru-chip.all-chip.active {
+      background: var(--primary-glow);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ── Highlight ── */
+    mark {
+      background: rgba(79,142,247,0.25);
+      color: inherit; border-radius: 3px;
+      padding: 0 1px;
+    }
+    .bmi-item mark { background: rgba(247,161,79,0.25); }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(8px);
+      background: var(--success); color: #003b29;
+      font-size: 14px; font-weight: 700;
+      padding: 10px 20px; border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      max-width: min(90vw, 420px);
+      text-align: center;
+      line-height: 1.5;
+      z-index: 9999;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 380px) {
+      .admin-form-grid { grid-template-columns: 1fr; }
+      .admin-form-grid .full-span { grid-column: auto; }
+    }
+    @media (min-width: 640px) {
+      .list { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
+      .search-wrap { padding: 12px 24px; max-width: 720px; margin: 0 auto; }
+      .header-top { max-width: 720px; margin: 0 auto; }
+      .tabs { max-width: 720px; margin: 0 auto; }
+      #bmiLoadPanel { max-width: 688px; margin: 12px auto; }
+      .admin-panel { max-width: 688px; margin: 12px auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo">
+        <span class="ldi">LDI</span>
+        <span class="sep">/</span>
+        <span class="bmi">BMI</span>
+        料號查詢
+      </div>
+      <div class="logo-sub">整合查詢系統 · DLU900 FRU + LDI Parts</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active-ldi" id="tabLDI" onclick="switchTab('ldi')">
+      🔵 LDI
+      <span class="tab-badge" id="ldiCount">0</span>
+    </button>
+    <button class="tab" id="tabBMI" onclick="switchTab('bmi')">
+      🟠 BMI
+      <span class="tab-badge" id="bmiCount">0</span>
+    </button>
+    <button class="tab" id="tabALL" onclick="switchTab('all')">
+      🔍 全部
+      <span class="tab-badge" id="allCount">0</span>
+    </button>
+    <button class="tab" id="tabFAV" onclick="switchTab('fav')">
+      ⭐ 收藏
+      <span class="tab-badge" id="favCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="輸入料號 / 名稱 / 描述 / 機型..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="clear-btn" id="clearBtn" onclick="clearSearch()" title="清除">✕</button>
+  </div>
+  <div class="stats-bar">
+    <span id="statsBar">載入中...</span>
+    <button class="copy-all-btn" id="copyAllBtn" onclick="copyAllResults()" title="複製目前篩選出的所有料號">📋 複製全部</button>
+  </div>
+</div>
+
+<!-- FRU 分類篩選列（BMI tab 時顯示） -->
+<div id="fruFilter">
+  <button class="fru-chip all-chip active" onclick="setFruFilter('all')">📋 全部</button>
+  <button class="fru-chip" id="chip-FRU900L" onclick="setFruFilter('FRU900L')">🔵 FRU900L<br><span style="font-size:11px;font-weight:400">Robot &amp; Buffer</span></button>
+  <button class="fru-chip" id="chip-FRU900D" onclick="setFruFilter('FRU900D')">🟠 FRU900D<br><span style="font-size:11px;font-weight:400">DLU Handler</span></button>
+  <button class="fru-chip" id="chip-FRU900F" onclick="setFruFilter('FRU900F')">🟢 FRU900F<br><span style="font-size:11px;font-weight:400">Flipper</span></button>
+  <button class="fru-chip" id="chip-FRU900H" onclick="setFruFilter('FRU900H')">🟣 FRU900H<br><span style="font-size:11px;font-weight:400">Horizontal Handler</span></button>
+</div>
+
+<!-- BMI 載入面板 -->
+<div id="bmiLoadPanel">
+  <div class="load-title">⚠️ BMI FRU 資料尚未載入</div>
+  <div class="load-desc">
+    請先執行 <code>parse_bmi_fru.py</code> 產生 <code>bmi_parts.txt</code>，<br>
+    或直接點下方按鈕選擇 <code>bmi_parts.txt</code> 檔案載入。
+  </div>
+  <div class="load-actions">
+    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📂 選擇 bmi_parts.txt</button>
+    <button class="btn btn-secondary" onclick="dismissBmiPanel()">暫時略過</button>
+  </div>
+</div>
+<input type="file" id="fileInput" accept=".txt" onchange="loadBmiFile(event)">
+
+
+<div id="adminPanel" class="admin-panel collapsed">
+  <div class="admin-panel-title" onclick="toggleAdminPanel()">
+    <span class="admin-panel-title-label">➕ 新增料號</span>
+    <span class="admin-panel-chevron" id="adminPanelChevron">▼</span>
+  </div>
+
+  <div class="admin-panel-body" id="adminPanelBody"><div>
+
+  <div class="admin-type-toggle">
+    <div class="admin-type-option">
+      <input type="radio" id="typeLdi" name="newPartType" value="ldi" checked>
+      <label for="typeLdi" class="admin-type-label">🔵 LDI</label>
+    </div>
+    <div class="admin-type-option">
+      <input type="radio" id="typeBmi" name="newPartType" value="bmi">
+      <label for="typeBmi" class="admin-type-label bmi-type">🟠 BMI FRU</label>
+    </div>
+  </div>
+
+  <div class="admin-form-grid">
+    <div class="modal-form-group full-span">
+      <label class="modal-form-label">料號 <span style="color:var(--bmi-color);">*必填</span></label>
+      <input type="text" class="modal-form-input" id="newPN" placeholder="例：LDI900-001" maxlength="60" onkeydown="if(event.key==='Enter')addCustomPart()" oninput="clearFieldError('newPN')">
+      <div class="field-error" id="newPNError">⚠️</div>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-form-label">名稱/別名</label>
+      <input type="text" class="modal-form-input" id="newName" placeholder="選填" onkeydown="if(event.key==='Enter')addCustomPart()">
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-form-label">機型</label>
+      <input type="text" class="modal-form-input" id="newModel" placeholder="例：DLU900" onkeydown="if(event.key==='Enter')addCustomPart()">
+    </div>
+    <div class="modal-form-group full-span">
+      <label class="modal-form-label">描述</label>
+      <input type="text" class="modal-form-input" id="newDesc" placeholder="選填" onkeydown="if(event.key==='Enter')addCustomPart()">
+    </div>
+  </div>
+
+  <div class="admin-panel-actions">
+    <button class="admin-btn-primary" onclick="addCustomPart()">新增料號</button>
+  </div>
+
+  <div class="admin-backup-row">
+    <span class="admin-backup-label">自訂料號備份：</span>
+    <button class="admin-btn-ghost" onclick="exportCustomParts()">⬇️ 匯出 JSON</button>
+    <button class="admin-btn-ghost" onclick="document.getElementById('importFileInput').click()">⬆️ 匯入 JSON</button>
+    <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importCustomParts(event)">
+  </div>
+
+  </div></div>
+</div>
+
+<div class="list" id="resultList"></div>
+
+<!-- ── 編輯自訂料號 Modal ── -->
+<div class="modal-overlay" id="editModal" onclick="if(event.target===this)closeEditModal()">
+  <div class="modal-card">
+    <div class="modal-title">✏️ 編輯自訂料號</div>
+    <input type="hidden" id="editOrigPn">
+    <input type="hidden" id="editOrigSrc">
+    <div class="modal-form-group">
+      <label class="modal-form-label">料號</label>
+      <input type="text" class="modal-form-input" id="editPN" disabled>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-form-label" id="editNameLabel">名稱/別名</label>
+      <input type="text" class="modal-form-input" id="editName">
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-form-label">描述</label>
+      <input type="text" class="modal-form-input" id="editDesc" oninput="clearFieldError('editDesc')">
+      <div class="field-error" id="editDescError">⚠️ 請輸入描述</div>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-form-label">機型</label>
+      <input type="text" class="modal-form-input" id="editModel">
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn modal-btn-cancel" onclick="closeEditModal()">取消</button>
+      <button class="modal-btn modal-btn-save" onclick="saveEditPart()">更新</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 通用確認 Dialog（取代原生 confirm） ── -->
+<div class="modal-overlay" id="confirmModal" onclick="if(event.target===this)document.getElementById('confirmCancelBtn').click()">
+  <div class="modal-card" style="max-width: 360px;">
+    <div class="confirm-icon" id="confirmIcon">🗑️</div>
+    <div class="confirm-text" id="confirmText">確定要刪除嗎？</div>
+    <div class="modal-footer" style="justify-content: center;">
+      <button class="modal-btn modal-btn-cancel" id="confirmCancelBtn">取消</button>
+      <button class="modal-btn modal-btn-danger" id="confirmOkBtn">確定刪除</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div class="copy-tip" id="copyTip">📋 已複製！</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  資料區 — LDI 料號（由 ldi_parts.txt 內嵌）
+// ═══════════════════════════════════════════════
+const LDI_RAW = `0440734	Carbon Filter	Carbon filter (Normal, type C, 6 cartridges, 一箱6片)	Paragon, Ultra
+0440769	Carbon Filter	Carbon filter (Normal, type C, 10 cartridges, 一箱10片)	Xpress, Nuvogo, Diamond
+0354778	Chiller Fiiter	Chiller filter	All
+0489776-F	Cooling liquld	Chiller cooling liquld 5 liter (LAUDA AQUA 90)	Paragon/Nuvogo/Infinitum
+0374670	Hepa Filter	Hepa filter	Paragon, Ultra
+0402220-F	Hepa Filter	Hepa filter	Xpress, Nuvogo, Diamond
+0365391	Filter	Gas adsorption filter (正後方白色大片)	Paragon, Ultra
+0399980	Filter	Gas adsorption filter (正後方白色大片)	Xpress, Nuvogo, Diamond
+0408101	NGS Film	NGS proof film (霧面, 10 sheets/box, model res. >= 18um)	All(except Ultra, Xpress 50, LDI 1100)
+0364194-F	Tube Y	Vacuum tube (Y axis tube w/o ring, 570mm)	Single Table
+40000642A-F	Tube Y	Vacuum tube (Y axis tube w/o ring, 600mm)	Dual Table
+0403506A-F	Tube Z	Vacuum tube (Z axis tube)	Dual Table
+0316601-F	AOMM	AOM (351-363nm, 125MHz/24 channels)	Paragon-all(except Ultra), Xpress-all(except Xpress 50M)
+0394945-F	AOMM	AOM (354.7nm, 190MHz/24 channels)	Ultra 60/80/100/200
+0440770-F	AOMM	AOM (354.7nm, 190MHz/48 channels)	Ultra 300, Xpress 50M
+0487274-F	AOMM	AOM (370-410nm, 175MHz/48 channels), old PN is 0452279-F	Nuvogo
+0389077A-F	AOMM Housing	Modulator housing (AOMM外殼座, 非AOMM)	Paragon-all(except Ultra), Xpress-all(except Xpress 50M)
+0442176-F	Reversible Motor	SPG, S9R60GBH-S12, Unloader Conveyor	Robot Handler&Buffer
+0439315-F	Suction Pad	KIST, Ø15, color:blue/white	BMI
+0439316-F	Suction Pad	KIST, Ø20, color:blue/white	BMI
+0442072-F	Air Cylinder	SMC, CDQ2WB20-KRC0131-10D-A73, Separation Cylinder	Robot Handler&Buffer
+0442082-F	Air Cylinder	SMC, CQ2WB20-KRC0132-10D, Separation Cylinder	Robot Handler&Buffer
+0451223-F	Air Cylinder	SMC, CQ2KB20-10D, Separation Cylinder, R AND L	Robot Handler&Buffer
+0451224-F	Air Cylinder	SMC, CDQ2KB20-10DZ-A, Separation Cylinder, Center	Robot Handler&Buffer
+0451225-F	Air Cylinder	SMC, CJ2B10-30, Separation Cylinder	Robot Handler&Buffer
+40074776	LED Yellow Lamp	LED yellow lamp	BMI
+0439302-F	Yellow Lamp	Yellow lamp	BMI
+0438804-F	Hepa Filter	Hepa filter	BMI
+0438805-F	Free Filter	BMI free filter JWP441	BMI
+0378877-F	Solenoid	Gripper	BMI
+0431825-F	Button Green	Go button (綠色圓型, 外按鈕, 0431825-F + 0431824-F + 0431094-F = Go button)	Nuvogo (圓形按鈕使用)
+0431826-F	Button Clear	Vacuum button (透明圓型, 外按鈕)	Nuvogo (圓形按鈕使用)
+0451616	Button Stainless	Stainless go button (不鏽鋼圓形外按鈕)	Nuvogo, Xpress (圓形按鈕使用)
+0431824-F	Button Actuator	Switch, push button access, actuator	Nuvogo (圓形按鈕使用)
+0431094-F	Button Contact	Switch, push button access, contact element (with wire)	Nuvogo (圓形按鈕使用)
+0403076	Button	Go button (綠色圓型, 外按鈕)	Xpress (圓形按鈕使用)
+0403081	Button Holder	Button holder (內支撐架)	Xpress (圓形按鈕使用)
+0404512	Button Socket	Button socket, button contact (內母座)	Xpress (圓形按鈕使用)
+0316579	Button	Go button (綠色方型, 外按鈕)	Paragon (方形按鈕使用)
+0319182	Button Socket G	Button socket (Green, off-on, Power On/Go/vacuum/RAP square button use, 內母座)	Paragon (方形按鈕使用)
+0316580	Push Button	Power on button and vacuum on/off (白色方型, 外按鈕)	Paragon (方形按鈕使用)
+0316588	Push Button	Power off button (黑色方型, 外按鈕)	Paragon (方形按鈕使用)
+0319178	Button Socket R	Button socket (Red, on-off, Power Off square button use, 內母座)	Paragon (方形按鈕使用)
+0404057	緊急開關按鈕	Emergency button (緊急開關, 外按鈕)	Xpress
+0365939	緊急開關按鈕	Emergency button (緊急開關, 外按鈕)	Paragon
+0365941	緊急開關母座	Emergency button socket (緊急開關, 內母座)	Paragon
+0404054	RAP Switch	RAP switch Xpress+Nuvogo	Xpress, Nuvogo
+0445421	RAP Key	RAP key Xpress+Nuvogo	Xpress, Nuvogo
+0319304	RAP Switch	RAP switch Paragon	Paragon
+0445404	RAP Key	RAP key Paragon	Paragon
+0403691	Main Switch	Main power switch ,3+N,690VAC,32A (EATON)	Nuvogo??
+0396277A	C37-363	CCD Cable 37-363	Xpress
+0400389A	C37-362	CCD Cable 37-362	Xpress
+0452537A	C39-564	Light sensor cable	Nuvogo
+0455427	Encoder Y	Y axis encoder	Diamond
+0455664	Camera TTH	TTDCMOS220, Gig-E, set of two cameras (IDISK-7G-IR)	RegUnit
+0455666-F	Camera TTH	TTDCMOS220, Gig-E, single camera (IDISK-7G-IR)	RegUnit
+0478355	Camera TTH-KO	TTDCMOS220-KO, Gig-E, set of two cameras (IDISK-7G-KO)	RegUnit
+0478356-F	Camera TTH-KO	TTDCMOS220-KO, Gig-E, single camera (IDISK-7G-KO)	RegUnit
+0474963	Camera TTH-3C	TTDCMOS220-3C, Gig-E, set of two cameras (IDISK-7G-3C)	RegUnit
+0474965-F	Camera TTH-3C	TTDCMOS220-3C, Gig-E, single camera (IDISK-7G-3C)	RegUnit
+0419175-F	Camera TTC	TTDCCD120, Gig-E (IDISK-5G-IR)	RegUnit with Z-Axis
+0451921	Camera TTC AM	TTDCCD120-AM, Gig-E, set of two cameras (IDISK-5G-AM)	RegUnit
+0451922-F	Camera TTC AM	TTDCCD120-AM, Gig-E, single camera (IDISK-5G-AM)	RegUnit
+0451923	Camera TTC-KO	TTDCCD120-KO, Gig-E, set of two cameras (IDISK-5G-KO)	RegUnit
+0451924-F	Camera TTC-KO	TTDCCD120-KO, Gig-E, single camera (IDISK-5G-KO)	RegUnit
+0419173-F	Camera TTB	TTDCMOS120, Gig-E (IDISK-4G-IR)	RegUnit w/o Z-Axis
+0395897-F	Camera 3G-IR	CCD camera DX4-IR(SVS/DXM-IR), CameraLink (IDISK-3G-IR)	CCD-3-IR, CCD-2, RegUnit-IDISK-3G
+0385034-F	Camera DXM	CCD camera DXM(DX4), set of two cameras (IDISK-3G)	CCD-3-IR, CCD-2, RegUnit-IDISK-3G
+0364830A-F	Camera DXP	CCD camera DXP, 單顆, ??Maybe 2 (IDISK-2G)	CCD-1
+0395294A-F	CCD-3-IR	CCD-3-IR complete, with camera (IDISK-3G-IR)	New Platform(Paragon 9000, Ultra)
+0411424A-F	CCD-3(3-IR)	CCD-3 and CCD3-IR complete without camera (整組)	CCD-3, CCD-3-IR
+0363163C-F	CCD-3	CCD-3 complete (整組)	New Platform(Paragon)
+0363163B-F	CCD-2	CCD-2 complete (整組)	Old Platform
+0363164B-F	CCD-2 System	CCD-2 camera system (整組+FrameGrabber 2.4)	Old Platform
+0363163A-F	CCD-1	CCD-1 complete, IDISK-2G (整組)	Old Platform(Paragon)
+0385083-F	FG 2.4	FrameGrabber IDISK 2.4 card	CCD-2, CCD3, CCD3-IR, IDISK-3G RegUnit
+0364829A-F	FG 2.2	FrameGrabber IDISK 2.2 card	CCD-1
+0363228A-F	Z Motor	X2 motor (CCD-3-IR only)	CCD-3-IR
+0388721A-F	X Right Moter	Z1 motor (Right, CCD-3-IR only)	CCD-3-IR
+0388722A-F	X Left Moter	Z2 motor (Left, CCD-3-IR only)	CCD-3-IR
+0456214-F	Level Sensor	Level sensor (板厚量測器)	Ultra
+0362890A	Pinion Long	Pinion long, 073321-207-12 (培林齒輪組)	CCD Bridge
+0362893A	Pinion Short	Pinion short, 073321-208-12 (培林齒輪組)	CCD Bridge
+0429090A-F	Pinion Kit	Pinion replacement kit for CCD X drive (=0362890A+0362893A)	CCD Bridge
+0447564-F	Chiller Diamond	Chiller P802-20132 (1600W cooling power)	Diamond
+0458278-F	Chiller Fiiter	Chiller filter (25um, 10 units)	Diamond
+0448124-F	Cooling liquld	Chiller cooling liquld 5 liter (NALCO CCL105)	All
+0462659-F	O-Ring	O-Ring for F20-Filterhousing	All
+0462388-F	Filterhousing P802	Filterhousing F20 for P802 chiller	P802 chiller
+0477749-F	Biocide 2ml	Material, misc., biocide, micro-organisms control, chemical, water, 2ml (Nalco – 74838)	Diamond
+40016875A-F	Chiller Infinitum	Chiller_Termotek_P70085-0.1-RA-DRA/CM20-01C02	Infinitum
+0458582-F	Chiller 14.4w	Chiller P302-21023 (170W cooling power)	Nuvogo 14.4w laser only
+0475393-F	Chiller 28.8w	Chiller P302-21918 (350W cooling power)	Nuvogo 28.8w laser only
+0464493-F	Drain Screw	Chiller drain screw	Nuvogo internal chiller
+0485384-F	Additional Filter	Nuvogo additional water filter, Infinitum water filter	Nuvogo/Infinitum
+0462389-F	Filterhousing P302	Filterhousing F20 for P302 chiller	P302 chiller
+0366168	L-Shape Male Plug	L-shape male plug (hoses side). Fitting, Qck, L, 3/8”, Male	P302 chiller, P802 chiller
+0366192	Straight Male Plug	Straight male plug (hoses side). Fitting, Qck, Str, 3/8”, Male	P302 chiller, P802 chiller
+0451242	Straight Female Socket	Straight female socket (chiller side). Fitting, Qck, Str, 3/8”, Female	P302 chiller, P802 chiller
+0483426A-F	Service Kit	Service Kit : Nuvogo Cooling System (SN160023)	Nuvogo All
+0429252A	Cleaning liquld	Chiller cleaning liquid (CCL2567, 僅用於清潔)	Nuvogo
+0460497	Biocide 2ml	Material, misc., biocide, micro-organisms control, chemical, water, 2ml	Nuvogo
+0450889	Biocide 40ml	Material, misc., biocide, micro-organisms control, chemical, water, 40ml	Nuvogo
+0382551-F	Chiller	Chiller P302-16410 (200W cooling power)	Paladin laser 4W,8W,10W
+0414514-F	Chiller 16W	Chiller P802-18012-1 (600W cooling power)	Paladin laser 16W
+0354774-F	Chiller	Chiller for Paladin 355-4W	Paladin laser 4W
+0451546	CCC3	CCC3 (Controller) for Chiller P302-16410	P302-16410 chiller only
+0487049A-F	Right Sensor	Right clamp sensor, W18566, Clamp chain sensor right	P302-16410 chiller only
+0494605-F	Flow Restrictor	Flow restrictor	Clamp
+0423583A-F	E-Chain Y	Energy chain Y	Paragon, ??Ultra
+0366654A	ECOSTEP 100	AXIS controller F,X,Z,Phi,BT (Focus, CCDX/Z, Phi, BT)	All
+0366655A	ECOHALL	AXIS controller Polygon	All
+0389534-F	ECOSTEP 54	AXIS controller CCDLZ/RZ, Focus, BA	Paragon-all, Ultra
+0363584A-F	Stage Control	Y stage controller (整組)	All
+0365817A	K2 Relay	K2 relay	All
+017875	Polygon Relay	Polygon brake relay	All
+0316571PF	Lamp	Signal light lamp (三色燈燈泡)	All
+0381371A	Signal Light	Signal light HITACHI (For automation use)	With automation use
+0363355	LED Red	Red signal tower with blinking led light (LED BLINKING,24V,RED,FOR 70MM)	All
+040239	LED Yellow	Yellow signal tower with permanent led light (LED PERMANENT LIGHT,Yellow,24VDS,FOR 70MM)	All
+040240	LED Green	Green signal tower with permanent led light (LED PERMANENT LIGHT,GREEN,24VDS,FOR 70MM)	All
+0316597	Key	Key for cover	All
+0396128A-F	Spindle roller	Spindle roller assy (門上方滾輪, 單輪)	All
+0318967	Door Slider	Cover door rotor-T (門上下方滾輪, 3輪組)	All
+0394821A	Bracket	Bracket between rotor-T and door	All
+0319348	Door Track	Cover door track-T (門上下方軌道)	All
+0364502A	Door Cylinder	Door cylinder (開關門氣缸組, 2根)	All
+0365636	Door Switch	Door switch (接觸按壓式)	All
+0435439-F	Door Switch	Door switch on machine side (接線端, 感應式, PILZ, PSEN cs3.1-p)	All
+0435339	Door Switch	Door switch on door side (分離端, 感應式, PILZ, PSEN cs3.1)	All
+0399841A-F	Cover Door L	Cover door left assembly (門上方滾輪為單輪)	All
+0399872A-F	Cover Door R	Cover door right assembly (門上方滾輪為單輪)	All
+0364949-F	Cover Switch	Cover switch on machine side (接線端, PILZ, PSEN ma2.1p-30)	All
+0364952-F	Cover Switch	Cover switch on cover side (分離端, PILZ, PSEN 2.1-10)	All
+0316596	Cover Latch	Rotary latch for upper cover	All
+0379921	Gas Spring	Standard, stainless steel (GS-28-200-DD-1860N), 上蓋油壓頂桿	All
+0388532	Gas Spring	Standard, room height > 2700 mm ,stainless steel (GS-28-200-DD-1950N), 上蓋油壓頂桿	All
+0377169	Gas Spring	Standard, room height > 2700 mm ,aluminum/painted (GS-22-200-DD-1150N), 上蓋油壓頂桿	All
+0386770	Gas Spring	room height > 2500 mm ,stainless steel (GS-28-190-DD-V-X-1950N), 上蓋油壓頂桿	All
+0386151	Gas Spring	room height > 2500 mm ,aluminum/painted (GS-22-190-DD-X-1150N), 上蓋油壓頂桿	All
+0386153	Gas Spring	room height > 2300 mm ,aluminum/painted (GS-22-180-DD-X-1150N), 上蓋油壓頂桿	All
+0395110A	Level Foot	Level foot, Nutech A095/016	All
+0451986D-F	LED D8	LED illumination unit	Diamond 8
+0494957A-F	LED D10	LED illumination unit, High power	Diamond 10
+40058471A-F	LED D10W	LED illumination unit, High power, D10W	Diamond 10W
+40058481A-F	LED D10M	LED illumination unit, High power, D10M	Diamond 10M
+40083635A-F	LED D10T	LED illumination unit, High power, D10T	Diamond 10T
+0452391A-F	Collection Unit	Collection unit	Diamond 8
+0494962A-F	Collection Unit	Collection unit, High power	Diamond 10/10W/10M/10T
+0452890B-F	DMD	DMD assembly	Diamond
+0430193	DMD Flex Cable	DMD flex cable	Diamond
+0494955A	Illumination Unit	Illumination unit, High power	Diamond 10/10W/10M/10T
+0452852A-F	Optical Head D8	Optical head (without LED and DMD)	Diamond 8
+0494953A-F	Optical Head D10	Optical head (without LED and DMD), High power	Diamond 10
+0420284A-F	TIR PRISM	TIR PRISM lens	Diamond
+40054797A	COMEX	COMEX board (new, i5-8400H)	Diamond
+0452390A-F	COMEX	COMEX board (old, i7-3615QE)	Diamond
+0430977D-F	Xtream Board	Xtream board	Diamond
+0443092A	Fans Front	Xtream structure front fans assy (W15398, front)	Diamond
+0443093A	Fans Back	Xtream structure back fans assy (W15398, back)	Diamond
+0451686A-F	PowerUint 3-D	Power Unit 3-D	Diamond
+0447899A-F	DPSU	Diamond power supply unit (DPSU)	Diamond
+0452221A	DAC	DAC board, led driver	Diamond
+40030775A-F	Master Computer	Master computer 785 assy	Diamond
+40046989A-F	Boot Server	Boot server (Kubuntu)	Diamond
+0452224-F	USB Hub	7 port USB 2.0 hub	Diamond
+40011713A-F	E-Box 7	E-Box 7 complete	Infinitum
+40035422A-F	E-Box 5.5	E-Box 5.5 complete	Nuvoger Fine
+0492439A-F	E-Box 5.2	E-Box 5.2 complete	Nuvoger Fine
+0492185A-F	E-Box 5.1	E-Box 5.1 complete	Nuvoger Fine
+0475597A-F	E-Box	E-Box complete	Nuvoger Fine
+0473204A	E-Box PS	E-Box power supply	Nuvoger Fine
+0452959A-F	TRM 3.2	TRM 3.2 board	All(Except Xpress 50, Ultra 300, Nuvogo)
+0452957C-F	TRM 4.1	TRM 4.1 board	Xpress 50, Ultra 300, Nuvogo
+0469140A-F	E-Rack 4	E-Rack 4 (Windows 7)	Xpress 50, Ultra 300, Nuvogo, Nuvogo XL
+0469138A-F	E-Rack 3	E-Rack 3 (Windows 7)	Paragon, Ultra, Xpress 9/12
+0469125A-F	CPU MIC-3396	CPU board MIC-3396 for E-RACK 3/4 (Windows 7)	All
+0445309B-F	E-Rack 210	E-RACK 210	Xpress 50, Ultra 300, Nuvogo
+0450571A-F	E-Rack 208.1	E-RACK 208.1 (CPU board inside, 0446586A-F old PN)	Xpress
+0446588A-F	CPU 208.1/210	CPU board for E-RACK 208.1/210 (MIC-3392)	Xpress, Ultra 300, Nuvogo
+0435270A-F	E-Rack 204	E-RACK 204	Paragon, Ultra
+0437747A-F	CPU 204	CPU board for E-RACK 204 (MIC-3992)	Paragon, Ultra
+0422075C-F	E-Rack 202	E-RACK 202	Xpress
+0437158A-F	CPU 202	CPU board for E-RACK 202 (MIC-3390)	Xpress
+0417053C-F	E-Rack 201	E-RACK 201	Paragon, Ultra
+0417259B-F	CPU 201	CPU board for E-RACK 201 (MIC-3990 rev. B)	Paragon, Ultra
+0407198A-F	E-Rack 200	E-RACK 200 with CPU_OPERA board	Ultra
+0363699A-F	E-Rack	Electronic RACK (since 2004)	Paragon
+0374676-F	CPU OPERA	CPU board CD1-4-Opera (For 0363699A-F and 0407198A-F)	Paragon, Ultra
+0395143A-F	E-Rack 200	E-RACK 200 with CPU_JIVE board	Xpress
+0400586A-F	CPU JIVE	CPU board CD3-99-JIVE (For 0395143A-F)	Xpress
+0436564-F	??CPU Board	CPU board Core2Duo 2.16GHz,2GB DDR2 533/667, HDD 250GB	??E-Rack 204, E-Rack 210
+0431235	1GB RAM	DDR 333 (For CD1-Opera, 0374676-F)	CPU board CD1-4-Opera
+0425645-F	IDE HD	DISK,HDD S/ALONE,60GB,PATA,2.5"	All
+0425647-F	SATA HD	DISK,HDD S/ALONE,80,SATA,2.5"	All
+0441619-F	SATA HD	DISK,HDD INT,320GB,SATA 3Gb/s,2.5"	All
+0474408-F	SSD HD	256GB SSD HD, 2.5", SATA 6Gb	All
+0363583	E-rack Fans	E-RACK cooling fans assy (3顆風扇, 整組)	All
+0447190A-F	Single CAN	Single CAN bus channel board (TEWS CAN, TPMC816)	Paragon, Ultra
+0431207	USB CAN	CAN contorller usb CAN module2	Paragon (E-RACK 201)
+0431227	Single CAN	Single CAN bus channel board	Paragon (E-RACK 201)
+0431221A-F	Dual CAN	Dual CAN bus channel board, TPMC816 (For E-Rack 208)	Xpress, Ultra
+0460643A	Dual CAN	Dual CAN bus channel board, TPMC816-10R	Ultra
+0454151A-F	Pixel RAM 4.2	Pixel RAM 4.2 (0440519A-F old PN)	Ultra 300, Nuvogo
+0394890B-F	Pixel RAM 3	Pixel RAM 3	All
+0362704A-F	Pixel RAM	Pixel RAM	All
+0416247A-F	Exposure 201	Exposure 201 board (200MHz, 0394891A-F old PN)	??Xpress, Ultra
+0387561A-F	Exposure 141	Exposure 141 board (140MHz/48 channels)	48 channels model
+0381827A-F	Exposure	Exposure board (140MHz/24 channels)	24 channels model
+0362705A-F	Exposure 133	Exposure board (24 channels)	24 channels model
+0416246A-F	CC 201	Clock control 201 (200MHz)	??Ultra
+0412747B-F	CC 141 B	Clock control 141 B board (0362706A-F, CC 133)	TBD
+0362706A-F	CC 133	Clock control 133 (Not for 4W compact)	TBD
+0382552A-F	CC	Clock control board (For 4W compact)	TBD
+40034250A-F	Carbon Filter	Carbon filter (P-Filter Set Type C_Standard AMC Filter, 一箱??片)	Infinitum
+0387033	Carbon Filter	Carbon filter (Heavy duty, type C, 6 cartridges, 一箱6片)	Paragon, Ultra
+0402130	Carbon Filter	Carbon filter (Heavy duty, type C, 10 cartridges, 一箱10片)	Xpress, Nuvogo, Diamond
+0458501-F	Carbon Filter	Carbon filter (Heavy duty, type CBA, SO2,PGMEA,NH3>95%, 6 cartridges, 一箱6片)	All
+40034249A-F	Hepa Filter	Hepa filter (PF-H13-Filter_Particle Filer)	Infinitum
+0381174	Hepa Fan	Hepa single fan for Paragon and Ultra	Paragon, Ultra
+0402221	Hepa Fan	Hepa single fan for Xpress and Nuvogo	Xpress, Nuvogo
+0402022A-F	Hepa Assy	Hepa fans assy for Xpress and Nuvogo (Assy with 2 fans)	Xpress, Nuvogo
+0415202-F	Particle Filter	Filter, air cartridge, 5um (MS4-LFP-C)	All pneumatic unit
+0464659-F	Carbon Filter	Filter, air cartridge, activated carbon, Mini (MS4 D-MINI-LFX)	All pneumatic unit
+0436873	Carbon Filter	Carbon filter for air tower (外掛式過濾器)	Paragon
+0408633	Carbon Housing	Housing AVC-3V-592x592 (Carbon filter x 6 housing, 鐵架)	Paragon, Ultra
+0408073A-F	Flap Assy	Flap assy (w/o cylinder)	Dual Table
+0489208A-F	Flap Cylinder	Flap cylinder (FESTO, DSNU-16-80-PPV-A)	Dual Table
+0412328	Cylinder Rod Eye	Flap cylinder rod eye (聯結杆眼, 聯結Flap與Cylinder, FESTO, SGS-M6)	Dual Table
+0407396A-F	Cylinder Adapter	Flap cylinder adapter (轉接頭, 聯結Cylinder與Cylinder Rod Eye, 073710-064-10-B)	Dual Table
+0401172PF	Flap Switch	Flap switch interlock sensor (PILZ)6ea	Dual Table
+0421667-F	Flap Seneor	Flap limit sensor on flap cylinder	Dual Table
+0409994A-F	Flap Sensor Cable	Flap sensor cable 37-568	Dual Table
+0407395A	Cylinder Bracket	Flap cylinder bracket	Dual Table
+40027075-F	24" Monitor	24" LCD monitor	Infinitum
+0421464	19" Monitor	19" LCD monitor	All
+0421462	17" Monitor	17" LCD monitor	All
+0316574	Keyboard(PS2)	PS2 keyboard (80 key, small)	All
+0427424-F	Keyboard(USB)	USB keyboard (80 key, small)	All
+0402161	Keyboard(USB)	USB keyboard (104 key, RIP server)	RIP server
+0356294	Mouse	Mouse (USB)	All
+0382021-F	Switch Hub	Switch hub 1GB, 8 ports	TBD
+0424079	KVM Extender	KVM extender, USB	Xpress, Nuvogo
+0440039B-F	Dongle Key	License protector key(Dongle keys include Standard and Emergency)	All
+0316608	Fan	Fan (Left/right side hole, near HEPA, 230V/AC, 220mmx220mmx56mm)	Paragon, Ultra
+0345722-F	RF Fan	RF driver cooling fan (24V/DC, 80x80x32, 47.1 CFM)	All
+0403385-F	Fan1	Cooling fan for transformer (230V/AC)	Xpress, Nuvogo
+0469100A-F	IPC Computer	IPC computer complete	Nuvogo Fine
+0474409-F	Digital I/O	Digital I/O PCI card, 24Ch TTL level	Nuvogo Fine
+0431221-F	PMC Module	PMC Module (Dual CAN bus channels, TPMC816)	Nuvogo Fine
+0471191A-F	CAN Power	CAN power IPC	Nuvogo Fine
+0348496-F	IPC PS	IPC power supply (400W)	Nuvogo Fine
+40010098	SSD HD	512GB SSD HD, 2.5", SATA 6Gb	All
+0418511	HDD	1TB 7200 rpm data server	ALL
+0494306-F	HDD	128GB	ALL
+0465904-F	New Shutter	New laser shutter (Motor ouside, SN150004)	Paladin laser
+0403246-F	Old Shutter	Old laser shutter (Without motor ouside)	Paladin laser
+0446875-F	Battery	Battery 12V rechargable, laser pump module battery	Paladin laser
+0362359A	Laser screw	Laser height adjustment screw (8 facets, Front and Outside of rear)	Paladin laser
+0362360A	Laser screw	Laser height adjustment screw (8 facets, Inside of rear)	Paladin laser
+0379782-F	8W Laser System	Paladin regular 355-8W laser system	Regular 355-8W
+0379406-F	8W Laser Head	Paladin regular 355-8W laser head only	Regular 355-8W
+0354762-F	4W/8W Reg. M PS	4W/8W regular laser power supply w/o pump module - Master	Regular 355-8W, Senior 4W
+0379407-F	8W Reg. Slave PS	8W regular laser power supply w/o pump module - Slave	Regular 355-8W
+0354766-F	4W/8W Reg. PM	8W regular master/slave pump module, 4W master pump module	Regular 355-8W, Senior 4W
+0370701-F	4W Laser System	Paladin 355-4W laser system	4W model(PTW only use this)
+0354761-F	4W Laser Head	Paladin 355-4W laser head only	4W model(PTW only use this)
+0394346-F	8W Laser System	Paladin advanced 355-8W laser system	Advanced 355-8W
+0394347-F	8W Laser Head	Paladin advanced 355-8W laser head only	Advanced 355-8W
+0414753-F	8W Adv. Master PS	8W advance laser power supply w/o pump module - Master	Advanced 355-8W
+0394349-F	8W/10W Adv. PM	8W/10W master pump module - Master	Advanced 355-8W, Advanced 355-10W
+0411306-F	10W Laser System	Paladin advanced 355-10W laser system	Advanced 355-10W
+0411279-F	10W Laser Head	Paladin advanced 355-10W laser head only	Advanced 355-10W
+0411305-F	10W Master PS	10W laser power supply w/o pump module - Master	Advanced 355-10W
+0411348-F	16W Laser System	Paladin advanced 355-16W laser system	Advanced 355-16W
+0411311-F	16W Laser Head	Paladin advanced 355-16W laser head only	Advanced 355-16W
+0411312-F	16W Master PS	16W laser power supply w/o pump module - Master	Advanced 355-16W
+0426820-F	16W Master PM	16W master pump module - Master	Advanced 355-16W
+0411313-F	16W Slave PS	16W laser power supply w/o pump module - Slave	Advanced 355-16W
+0426825-F	16W Slave PM	16W slave pump module - Slave	Advanced 355-16W
+0451375A-F	Output Window	Output window for Nuvogo laser	Nuvogo laser
+0451646A-F	Laser Head	Laser head type 0231(14.4W, 36+12, 50/50, 073922-099-27)	Nuvogo 800(XL)/Fine 8(XL)
+0468683B-F	Laser Head	Laser head type 0741(28.8W, 48+16, 30/70, 073922-200-27)	Nuvogo 780(XL)/1000(XL)/Fine 10(XL)
+0468684A-F	Laser Head	Laser head type 0241(14.4W, 24+16, 30/70, 073922-104-27)	Nuvogo 500(XL)
+0467848A-F	Laser Head	Laser head type 0221(14.4W, 0+24, 0/100, 073922-103-27)	Nuvogo 700(XL)
+0459082A-F	Laser Head	Laser head type 0541(17.6W, 28+20, 30/70, 073922-102-27)	Nuvogo 880
+0477910A-F	Laser Head	Laser head type 0722	Nuvogo 750
+0477904A-F	Head Supply 3	Head Supply 3 (Laser head power supply without board)	Nuvogo 14.4W/28.8W laser
+0484822A-F	Head Supply 6	Head Supply 6 (Laser head power supply without board)	Nuvogo 48W HP laser/Infinitum
+0453219A-F	Control Main 4	Control main 4	14.4W Laser
+0463535A-F	Control Main 5	Control main 5	28.8W Laser
+0482741A-F	Control Main 6	Control main 6	Infinitum
+0453218A-F	Control Driver 4	Control driver 4	14.4W Laser
+0463283A-F	Control Driver 5	Control driver 5	28.8W Laser
+40005357A-F	Control Driver 6.1	Control driver 6.1	Infinitum
+40013624A-F	Light Sensor 6	PCB/LIGHT SENSOR 6, COMPL	Infinitum
+0465902A-F	Light Sensor 5	PCB/LIGHT SENSOR 5, COMPL	Nuvogo Fine
+0403493A-F	Light Sensor 2	Light sensor 2, upper LG sensor (Sensor right, for yellow(new) light guide use)	All
+0391797A-F	LG Controller	Light controller, upper LG sensor controller	All
+0365588A-F	LG Controller 2	LG controller board (Sensor left)	Paragon
+073020-311-25-F	LG Sensor	Light gulde sensor only (Sensor left, upper and lower sensor are the same)	Paragon
+0371518A-F	LG Sensor	Light gulde sensor with cable (Sensor left, cable for upper sensor connect to LG board use)	Paragon
+0484426A-F	Machine Control 5.3	MACHINE CONTROL 5.3, COMPL	Nuvogo Fine
+0466287A-F	Machine Control 5	MACHINE CONTROL 5, COMPL	Nuvogo Fine
+0444917A-F	Lens 1	073413-015-14	9200-M-8W-175, 9200-I-8W, Xpress-all, SM20-M-175
+0440768A-F	Lens 1	073313-018-14	9200-M-16W, SM20-M, SM20-I
+0362465A-F	Lens 1	073313-005-14	8800-all
+0391169B-F	Lens 2	073413-020-14	9200-all, SM20-all
+0362476A-F	Lens 2	073313-010-14	8800-all
+0362478A-F	M1	073313-015-14 (Mirror 1)	Paragon-all, Ultra-all
+0362481A-F	Lens 3	073313-020-14 (Lens before BA)	8800-all
+0444630A-F	BA Lens	073313-586-14 (Beam adaptation, 0389076A old PN)	8800-all(New Platfrom), 9200-all, SM20-all, Ultra-all
+0362493A-F	BA Lens	073313-040-14 (Beam adaptation)	8800-all(Old Platfrom)
+0388163B-F	Lens 4	073513-007-14 (Tilt 1, beam width)	9200-all, SM20-all, Ultra 80/100/200
+0362498A-F	Lens 5	073313-045-14 (Tilt 1, beam width)	8800-all
+0392129A-F	Lens 5	073413-030-14 (Beam focus, after Tilt 1)	9200-all, SM20-all
+0362506A-F	Lens 6	073313-050-14 (Beam focus, after Tilt 1)	8800-all
+0451132A-F	Attenuator	073313-054-14	Paragon-all, Ultra-all(except Ultra300)
+073313-060-14-F	M2	073313-060-14 (Mirror 2)	9200-all, SM20-all, 8800-all
+0416827A-F	Lens 6	073313-034-14 (After AOMM)	9200-M-8W-175, SM20-M-175
+0392135A-F	Lens 6	073413-035-14 (After AOMM)	9200-M-16W, 9200-I-8W(?), SM20-M, SM20-I
+0413458A-F	Focus Lens	073313-041-14 (Focus lens assy)	9200-M-8W-175, 9200-I-8W, SM20-M-175, SM20-I
+0392138A-F	Focus Lens	073413-040-14 (Focus lens assy)	9200-M-16W, SM20-M
+0389074A-F	Focus Lens	073313-575-14 (Focus lens assy)	8800-M(New Platfrom)
+0389284A-F	Focus Lens	073313-577-14 (Focus lens assy)	8800-I(New Platfrom)
+0362515A-F	Focus Lens	073313-075-14 (Focus lens assy)	8800-all(Old Platfrom)
+0416782A-F	C Lens	073313-405-14	9200-M-8W-175, SM20-M-175
+073313-080-14-F	C Lens	073313-080-14	9200-M-16W, 9200-I-8W, SM20-M, SM20-I, 8800-all
+0408461A-F	Scan Stop	073313-019-14	9200-all, SM20-all, 8800-all
+0362516B-F	CSA	073413-038-14 (Cross Scan Stop)	9200-all, SM20-all, 8800-all
+0416787A-F	Lens 7	073313-316-14 (Last lens)	9200-M-8W-175, SM20-M-175
+073113-097-14-F	Lens 7	073113-097-14 (Last lens)	9200-M-16W, 9200-I-8W, SM20-M, SM20-I, 8800-all(New Platfrom), 8800-M(Old Platfrom)
+073113-104-14-F	Lens 7	073113-104-14 (Unit lens)	8800-I(Old Platfrom)
+073113-105-14-F	M3/M4	073113-105-14 (Mirror 3/Mirror 4)	9200-all, SM20-all, 8800-all
+073113-070-14-F	M5/M6	073113-070-14	Paragon-all
+073313-110-14	M7	073313-110-14	9200-all, SM-20-all, 8800-all
+???0362532A-F	??M8/M9	??073313-125-14	??8800-all
+???0362536A-F	??Collimator	??073313-130-14	??8800-all
+0415348A-F	Polygon	Polygon scanner type 2 B (SW220)	Paragon-all(except Ultra), Xpress 9
+0477968A-F	Polygon	Polygon scanner type 2 B/VD (SW220, SN180002)	Paragon-all(except Ultra), Xpress 9
+0412435A-F	Cyl. lens	073012-004-11 (Cylindrical scan lens 24 inch)	Paragon-all(except Ultra), Xpress-all
+073013-051-00	Light Guide	Light guide	8800-all
+0447410A-F	Lens 1	073513-012-14	Ultra 60, 80/100/200
+0458190A-F	Lens 1	073513-063-14	Ultra 300
+0447337A-F	Lens 1	073713-016-14	Ultra S, Xpress 50M
+0388106A-F	Lens 2	073513-006-14	Ultra-all
+0453391A-F	Lens 4	073513-141-14 (Tilt 1, beam width)	Ultra 300
+0418533A-F	Lens 4	073513-125-14 (Tilt 1, beam width)	Ultra S, 60
+0388224A-F	Lens 5	073513-008-14 (Beam focus, after Tilt 1)	Ultra S, 60, 80/100/200
+0458195A-F	Lens 5	073513-064-14 (Beam focus, after Tilt 1)	Ultra 300
+0457140A-F	Attenuator	073513-054-14 (Attenuator H38)	Ultra 300
+0394951A	M2	073513-060-14 (Mirror 2)	Ultra 80/100/200
+0457132A-F	M2	073513-078-14 (Mirror 2)	Ultra 300
+0416411A-F	A0 Lens	073513-027-14 (Lens after AOM, New beam path 073513-101-27)	Ultra 80/100/200
+0388338A-F	A0 Lens	073513-021-14 (Lens after AOM, Old beam path 073513-111-27)	Ultra 80/100/200
+0458199A-F	A0 Lens	073513-067-14 (Lens after AOM)	Ultra 300
+0440627A-F	A0 Lens	073513-127-14 (Lens after AOM, New beam path 073513-151-27, 073513-141-27)	Ultra S, 60
+0418534A-F	A0 Lens	073513-130-14 (Lens after AOM, Old beam path 073513-131-27, 073513-121-27)	Ultra S, 60
+0388858A-F	M3/M4	073513-025-14 (Mirror 3/Mirror 4)	Ultra S, 60, 80/100/200
+0457127A-F	M3/M4	073513-077-14 (Mirror 3/Mirror 4)	Ultra 300
+0388755A-F	A1 Lens	073513-023-14 (Unit lens, Old beam path 073513-111-27)	Ultra 80/100/200
+0416433A-F	A1 Lens	073513-028-14 (Unit lens, New beam path 073513-101-27)	Ultra 80/100/200, 300
+0440630A-F	A1 Lens	073513-128-14 (Unit lens, New beam path 073513-151-27, 073513-141-27)	Ultra S, 60
+0416417A-F	Focus Lens	073513-002-14 (New beam path 073513-151-27, 073513-141-27, 073513-101-27)	Ultra S, 60, 80/100/200, 300
+0388323A-F	Focus Lens	073513-015-14 (Old beam path 073513-131-27, 073513-121-27, 073513-111-27)	Ultra S, 60, 80/100/200
+0416427A-F	C lens	073513-122-14 (New beam path 073513-151-27, 073513-141-27, 073513-101-27)	Ultra S, 60, 80/100/200, 300
+0388350A-F	C lens	073513-022-14 (Old beam path 073513-131-27, 073513-121-27, 073513-111-27)	Ultra S, 60, 80/100/200
+0416425A	CSA	073513-066-14 (Cross Scan Stop, New beam path 073513-151-27, 073513-141-27, 073513-101-27)	Ultra S, 60, 80/100/200, 300
+0394949A-F	CSA	073513-016-14 (Cross Scan Stop, Old beam path 073513-131-27, 073513-121-27, 073513-111-27)	Ultra S, 60, 80/100/200
+0388855A-F	M7	073513-024-14	Ultra-all
+0395092A-F	M8	073513-060-11	Ultra-all
+0395093A-F	M9	073513-062-11	Ultra-all
+0416408A-F	Collimator	073513-075-14 (New beam path 073513-151-27, 073513-141-27, 073513-101-27)	Ultra S, 60, 80/100/200, 300
+0394950A-F	Collimator	073513-070-14 (Old beam path 073513-131-27, 073513-121-27, 073513-111-27)	Ultra S, 60, 80/100/200
+0415349A-F	Polygon	Polygon scanner type 2 B1 (SW220)	Ultra-all, Xpress 12/50M
+0477969A-F	Polygon	Polygon scanner type 2 B1/VD (SW220, SN180002)	Ultra-all, Xpress 12/50M
+0442428A	Cyl. lens	073512-072-14 (Cylindrical scan lens 20 inch)	Ultra-all
+0391278A-F	M1	073713-020-14 (Mirror 1)	Xpress-all
+0451078A-F	M2	073713-024-14 (=073713-325-14, Mirror 2, 0425845A-F old PN)	Xpress-all
+0391169A-F	Lens 2	073713-030-14	Xpress-all
+0444629A-F	Lens 3(BA)	073713-035-14 (=073713-086-14, Beam adaptation, 0392913A-F old PN)	Xpress-all
+0415968A-F	Lens 4	073713-210-14 (=old type 073713-040-14, Tilt 1, Beam width)	Xpress 9/12
+0391172A-F	Lens 5	073713-045-14 (Beam focus, after Tilt 1)	Xpress 9/12
+0451101A-F	Attenuator	073713-054-14	Xpress 9/12-all
+0419052A-F	Lens 6	073713-068-14	Xpress 9/12-M
+0391175A-F	Lens 6	073713-060-14	Xpress 9/12-I
+0392849A-F	M3/M4	073713-065-14 (Mirror 3/Mirror 4)	Xpress 9/12
+0409921A-F	Scan Stop	073713-119-14 (Order block)	Xpress-all
+0415985A-F	Lens 7	073713-076-14	Xpress 9/12-M
+0392859A-F	Lens 7	073713-075-14	Xpress 9/12-I
+0391179A-F	CSA	073713-080-14 (Cross Scan Aperture)	Xpress 9/12-all
+0392850A-F	M5/M6	073713-090-14	Xpress-all
+0391180A-F	Focus Lens	073713-095-14 (Lens 8)	Xpress 9/12-M
+0392995A-F	Focus Lens	073713-097-14 (Lens 8)	Xpress 9/12-I
+0415965A-F	C Lens	073713-114-14 (Lens 9)	Xpress 9/12-M
+0391185A-F	C Lens	073713-100-14 (Lens 9)	Xpress 9/12-I
+0391190A-F	M7/M8	073713-105-14	Xpress-all
+0392855A-F	M8/M9	073713-150-14 (PSM - BRIDGE PLATE)	Xpress 9/12-all
+??????????	Collimator	073713-160-14 (??Single collimator)	Xpress-all
+??0432195A-F	Collimator	073713-260-14 (??Double collimator)	Xpress-all
+??0438851A-F	Lens 4	07????-122-14 (Beam focus)	Xpress 50M
+0442429A-F	Lens 5	073713-141-14 (Tilt 1, beam width)	Xpress 50M
+0451105A-F	Attenuator	073713-056-14	Xpress 50M
+??0442681A	M3/M4	073713-164-14 (Mirror 3/Mirror 4)	Xpress 50M
+??0438861A-F	Lens 6	073713-124-14	Xpress 50M
+0440195A-F	Lens 7	073713-136-14	Xpress 50M
+0440204A-F	Focus Lens	073713-113-14 (Lens 8)	Xpress 50M
+??0440197A-F	C Lens	073713-134-14 (Lens 9)	Xpress 50M
+0392853A-F	M9	073713-152-14	Xpress 50M
+0438951A-F	M1/M2	073913-680-14 (Mirror 1/Mirror 2)	Nuvogo
+0444757A-F	M3	073913-681-14 (Mirror 3)	Nuvogo
+0446489A-F	M4	073913-390-14 (Mirror 4)	Nuvogo
+0463072A	M4(BT)	073913-200-14 (Mirror 4 wtih beam tracking)	Nuvogo
+0438900A-F	Lens 1	073913-710-14	Nuvogo
+0438885A-F	Lens 2	073913-730-14	Nuvogo
+0461947A-F	Lens 3(BA)	073913-434-14 (Beam adaptation, 073913-740-14, Old PN 0438889A-F)	Nuvogo
+0462662A-F	Lens 4	073913-611-14 (073913-610-14, Old PN 0438970A)	Nuvogo
+0440303A-F	M5/M6	073913-620-14 (Mirror 5/Mirror 6)	Nuvogo
+0461933A-F	Lens 5/6	073913-440-14 (073913-625-14, Old PN 0448099A)	Nuvogo
+0466764A-F	Lens 5/6	074113-441-14	Nuvogo Fine
+0438895A-F	Lens 7	073913-750-14	Nuvogo
+0440366A-F	CSA	073913-780-14 (Cross Scan Stop)	Nuvogo
+0438967A-F	M7/M8	073913-630-14 (Mirror 7/Mirror 8)	Nuvogo
+0461926A-F	Lens 8	073913-426-14 (FOCUS CORRECTION, 073913-726-14, Old PN 0450756A-F)	Nuvogo
+0440353A-F	Lens 9	073913-760-14	Nuvogo
+0464969A-F	Lens 10	073913-766-14 (073913-765-14, Old PN 0440354A-F)	Nuvogo
+0454250A-F	Lens 10	074113-765-14	Nuvogo Fine
+0438912A-F	M9	073913-640-14 (Mirror 9)	Nuvogo
+0438918A-F	M10	073913-652-11 (Mirror 10)	Nuvogo
+0438933A-F	M11	073913-663-11 (Mirror 11)	Nuvogo
+0438927A-F	M12	073913-660-11 (Mirror 12)	Nuvogo
+0440381A-F	Collimator	073913-670-14	Nuvogo
+0466975A-F	Collimator	073941-675-14	Nuvogo Fine
+0453169A-F	Polygon 2E	Polygon scanner type 2E (SW175), SN160018	Nuvogo
+0477970A-F	Polygon 2E/VD	Polygon scanner type 2E/VD (SW175), SN160018	Nuvogo
+0459620A-F	Polygon 2F	Polygon scanner type 2F (SW190), SN160018	Nuvogo XL, Nuvogo Fine
+0477971A-F	Polygon 2F/VD	Polygon scanner type 2F/VD (SW190), SN160018	Nuvogo XL, Nuvogo Fine
+0418873A-F	Mech. Phi	Mechanical PHI, SINGLE	Paragon ,Ultra
+0418786A-F	Mech. Phi A	Mechanical PHI, SIDE A	Xpress, Nuvogo
+0418788A-F	Mech. Phi B	Mechanical PHI, SIDE B	Xpress, Nuvogo
+0418785A-F	Actuation A	Actuation side A, CPL (Motor assy for mech. phi)	Mech. PHI (Table A)
+0418787A-F	Actuation B	Actuation side B, CPL (Motor assy for mech. phi)	Mech. PHI (Paragon ,Ultra, Table B)
+0418007	Encoder	Encoder of mechanical phi (Linear,Optic,0.5μm,Head Only,0.5m Cable,D-Sub15)	Mech. PHI
+0456327A-F	Mech. PHIXL A	MECH PHIXL-A	Nuvogo XL
+0456330A-F	Mech. PHIXL B	MECH PHIXL-B	Nuvogo XL
+0465694A-F	Mech. PHI3 A	MECH PHI3-A, SN170012	Nuvogo FINE
+0465692A-F	Mech. PHI3 B	MECH PHI3-B, SN170012	Nuvogo FINE
+0396385A-F	Air Bearing Phi	Air bearing PHI	All
+0362729A	Cable 326	Cable 326, phi limit switch cable	All
+0363289-F	Gauge	Gauge (量測器)	Pneumatic PHI
+0362595A-F	Phi motor assy	PHI mechanic, CPL (Phi motor assy, 無L型檔板, 可與0392959A-F互用)	Paragon Pneumatic PHI
+0392959A-F	Phi motor assy	PHI mechanic, CPL (Phi motor assy, 有L型檔板, 可與0362595A-F互用)	Xpress Pneumatic PHI
+0418625A	Threaded Bush	Threaded bush for table high adjustment (It mount on phi bearing)	Mechanical PHI
+0365278A	Threaded Bush	Threaded bush for table high adjustment (It mount on phi bearing)	All??, Pneumatic PHI
+0357594PF	Clean Paper x 20	Clean lens paper x 20 pcs (拭鏡紙)	All
+1102312-000	NGS Film	NGS proof film (霧面, 10 sheets/box, model res. >= 18um)	All(except Ultra, Xpress 50, LDI 1100)
+0456640-F	DuPont Film	DuPont proof film (10 sheets/box, 24x22.5, LCF, 15 mic)	Ultra, Xpress 50, LDI 1100, Diamond
+0330741	DuPont Film	DuPont proof film (透明, 50 sheets/box, model res. <= 15um)	Ultra, Xpress 50, LDI 1100, Diamond
+0483954-F	Big Film	Big size film for large table size accuracy use (10 sheets/box, 45x24 inch, 15um)	Large Table
+0396596	Grease	Grease AFB-LF (Single table use)	Single Table
+0415718	Grease	Grease AFF (High speed, dual table use, Xpress and Nuvogo)	Dual Table/Infinitum
+0384839-F	Grease	Grease GL621 (For registration unit and cover door lubricate)	All
+0417245A-F	SCJ	SCJ hole plate 8MM (17 holes)	Paragon
+0416828A-F	SCJ	SCJ hole plate 3MM (7 holes)	Ultra
+0330577	Exposure Paper	Exposure paper (感光紙)	All
+0363412-F	PNOZ	PNOZ (m1p)	All
+0444647-F	ms1p	PNOZ ms1p, safty relay	All
+0375940	mi1p	PNOZ mi1p, safty relay input module	All
+0375942	mo1p	PNOZ mo1p, safty relay output module	All
+0404473	mo4p	PNOZ mo4p, safty relay output module	All
+40030089A	SIM Card	Chipcard program Control Unit 3 PNOZ History	Xpress 50, Nuvogo, Nuvogo XL
+40030091A	SIM Card	Chipcard program Safety Box 5 PNOZ History	Nuvogo Fine/50F
+0399384A-F	SIM Card	Chip card of PNOZ with control unit SPA	Xpress
+0439585A	SIM Card	Chip card of PNOZ, automation use	Paragon-all, Ultra-all
+0362853A-F	P-Rack	Power Rack Rev.1	Paragon
+0374524A-F	P-Rack	Power Rack Rev.2 (Rev.1 0362853A-F can be replace by Rev.2)	Paragon
+0416229A-F	P-Rack 3	Power Rack 3 (0362853A-F and 0374524A-F can be replace by this)	Paragon
+0443592A-F	P-Rack Paragon	Power Rack Paragon (PS1 is external type 630)	Paragon
+0402815A-F	P-Rack Ultra	Power Rack Ultra	Ultra-all(except Ultra 300)
+0417011A-F	P-Rack 3 Ultra	Power Rack 3 Ultra (PS1 is internal type 623)	Ultra-all(except Ultra 300)
+0443594A-F	P-Rack Ultra	Power Rack Ultra (PS1 is external type 630)	Ultra-all(except Ultra 300)
+0456184A-F	P-Rack U300	Power Rack Ultra 300	Ultra 300
+0316562-F	PS1	PS1 of Power Rack 3 (24V/4.1A, internal type)	Power Rack
+0371720	PS2, PS3	PS2, PS3 of Power Rack 3 (24V/2.8A)	Power Rack
+0316563-F	PS4	PS4 of Power Rack 3 (12V/8.3A)	Power Rack
+0443595	PS1 External	PS1 of Power Rack 3 (24V/8A, enternal type, maybe PN is 0443596A)	Power Rack
+0416023A	Power Remote 3	PCB/Power remote 3	Power Rack
+0412736A	Power Remote 2	PCB/Power remote 2	Power Rack
+0362709A-F	Power Remote	PCB/Power remote	Power Rack
+40034124A-F	Power Unit 7	Main Power Unit 7 Complete	Infinitum
+0467227A-F	Power Unit 5	Power Unit 5	Nuvogo Fine
+0450470A-F	PowerUint 3.1	Power Unit 3.1(It backward-compatible all Xpress and Nuvogo, X14 and X15 need to rewiring), SN160003	Xpress, Nuvogo
+0450344-F	PS1, PS2, PS3	PS1, PS2 and PS3 (24V/5A, PULS/CS5.241)	Power Unit 3.1/3-D/5
+0472459-F	PS3	PS3 (24V*10A, PULS/CP10.241)	Power Unit 5
+0420657	PS4	PS4 (24V/8A, EGS/2408 UL)	Power Unit 3.1/3-D/5
+0438246	PS5	PS5 (24V/2.5A, PULS/ML60.241)	Power Unit 3.1/3-D/5
+0411594	Main Breaker	Main breaker in Power Unit 3	Power Unit 3.1/3-D
+40001267-F	Emer. Stop Relay	Emergency stop relay 24VAC/DC (Old PN 0380098)	Power Unit 3.1/3-D/5
+0459831-F	Relay	Relay (24VDC, 16A*250VAC)	Power Unit 5
+0419406A-F	P-Unit Xpress	Power Unit Xpress	Xpress
+0403134	PS2, PS3	PS2 and PS3 (24V/3A, mgv/PH70-2403/RE)	Power Unit
+0403221	PS1, PS4	PS1 and PS4 (24V/5A, mgv/PH120-2405/RE)	Power Unit
+40021884A-F	Pneu. Plate	Pneumatic board Xpress Nuvogo 2018 (New type valve)	Xpress, Nuvogo
+0416412B-F	Pneu. Plate	Pneumatic plate DP-HT 2010 (Door speed adjust valve in bottom right corner)	Xpress, Nuvogo
+0416709B-F	Pneu. Plate	Pneumatic plate Paragon 2010 (Door speed adjust valve in upper left corner)	Paragon
+0363462B-F	Pneu. Plate	Pneumatic plate (Without Door speed adjust valve)	Paragon
+0364499A	Door Valve Plate	Door speed adjust valve plate (It work with 0363462B-F)	Paragon
+40124206A-F	Valve Battery	Valve battery VTUG-10 (For 40021884A-F use, silver color)	Xpress, Nuvogo
+40123850A-F	Valve Battery	Valve battery 10P-10 (For 0416412B-F use, black color with blue switch)	Xpress, Nuvogo
+0392707A-F	Air Booster	Air booster DPA-40-10 for Paragon	All
+40043917A-F	RegUnit 5	Registration unit 5	Infinitum
+0472857A-F	RegUnit 3	Registration unit 3, SN160002 (IDISK-7G-IR)	Nuvogo Fine, Diamond 10
+0462247A-F	RegUnit 2 w/o Z	Registration unit w/o z-axis, w/o camera, 25 inchs, SN160002 (IDISK-7G-IR)	Xpress-all, Nuvogo, Nuvogo XL
+0417874A	RegUnit with Z	Registration unit with z-axis, with camera, Gig-E (IDISK-5G-IR)	P9000+Ultra with camera hub
+0427731A-F	RegUnit with Z	Registration unit with z-axis, w/o camera, Gig-E (IDISK-5G-IR)	P9000+Ultra with camera hub
+0416440A	RegUnit w/o Z	Registration unit w/o z-axis, with camera, Gig-E (IDISK-4G-IR)	Dual table with camera hub
+0427730A-F	RegUnit w/o Z	Registration unit w/o z-axis, w/o camera, Gig-E (IDISK-4G-IR)	Dual table with camera hub
+0427168A-F	RegUnit with Z	Registration unit with z-axis, w/o camera (IDISK-3G-IR)	P9000+Ultra without camera hub
+0427169A-F	RegUnit w/o Z	Registration unit w/o z-axis, w/o camera (IDISK-3G-IR)	Xpress without camera hub
+0422373	Switch Hub	Switch hub for Gig-E camera, DGS-1005D	All Gig-E RegUnit
+0416375A	Pinion Long	Pinion long, 073721-261-12 (培林齒輪組)	RegUnit
+0416376A	Pinion Short	Pinion short, 073721-264-12 (培林齒輪組)	RegUnit
+0429089A-F	Pinion Kit	Pinion replacement kit for RegUnit X drive (=0416375A+0416376A)	RegUnit
+0400188B-F	RF Driver Cage	RF driver assy (24/48, 3W, 130MHz)	Paragon, Xpress
+0413964C-F	RF Module	RF module (3W, 125MHz, for RF driver 130MHz - 0400188B-F)	Paragon, Xpress
+0401461A-F	RF Driver Cage	RF driver assy (24/48, 2W, 190MHz)	Ultra
+0395648D-F	RF Module	RF module (2W, 190MHz, for RF driver 190MHz - 0401461A-F)	Ultra
+0448896A-F	RF Driver Cage	RF driver cage 96-175MHz	Xpress 50, Ultra 300
+0452400A-F	RF Driver Cage	RF driver cage 96-175MHz (With power supply)	Nuvogo
+0452399B-F	RF Module	RF module 2 channel 175MHz	Nuvogo
+0438706B-F	RF PS	Power supply for RF driver 96 channels (for 0452400A-F / 0448896A-F)	Nuvogo, Xpress 50, Ultra 300
+0366016B-F	RF Driver Cage	RF driver assy (2W, 130MHz)	DP100, DP100SL, Paragon Family
+0357570C-F	RF Module	RF module (2W, 125MHz, for RF driver 130MHz - 0366016B-F)	DP100, DP100SL, Paragon Family
+0386893B-F	RF Module	RF module (2W, 140MHz)	TBD
+0400571A-F	RF Power Unit	Power unit for RF driver (Include PS7 12V/DC, PS8 28V/DC)	Xpress
+0403135	RF PS7	PS7 for RF driver (12V/DC, TEP120)	Xpress
+0465813A-F	Data Server	Data server	All
+0409108B-F	XP-RIP	Computer XP-RIP	All
+0447732	19" LCD	19" LCD monitor	All
+40045743A-F	Safety Box 7.1	Safety box 7.1	Infinitum
+40037624A-F	PCB/Interface 7.1	PCB/INTERFACE safety box 7.1	Infinitum
+0447502A-F	Safe Control	Safe supply control	Nuvogo
+0466286A-F	Safety Box 5	Safety box 5 complete	Nuvogo Fine
+0451743-F	ma1p	PNOZ ma1p	Safety Box 5
+0316591	Light Barrier(R)	Light barrier transmitter, right (防撞發射器, 水平右)	Single Table
+0316589	Light Barrier(L)	Light barrier receiver, left (防撞接收器, 水平左)	Single Table
+0316590	Light Barrier(V)	Light barrier vertical, table left/right side protection (防撞感測器, 垂直)	Single Table
+0402025	Obstacle 1(L)	Light barrier, OBS1, transmitter, left (防撞發射器, 水平左)	Double Table
+0402026	Obstacle 1(R)	Light barrier, OBS1, receiver, right (防撞接收器, 水平右)	Double Table
+0460171-F	Obstacle 2	Light barrier, OBS2, transmitter and receiver, (防撞感測器組)	Double Table
+0362712A	Thermo Sensor	Temperature sensor	All
+0413973-F	ECOVARIO	Axis controler, ECOVARIO	Dual Table
+0415204A-F	ZA/ZB Motor	ZA/ZB motor (2-phase)	Dual Table
+0445722A	Timing Belt	Z axis timing belt – 25AT5/330 (B1598V JAT-13-0101)	Dual Table
+0455499A	Timing Belt	Prototype z axis timing belt – 25AT5/300 (Z axis belt for prototype only)	Dual Table(prototype only)
+0467675A-F	Z-Spindle	Z-SPINDLE with pulley	Dual Table
+0483959A-F	SIXAX Control B1701	SIXAX control B1701 (3-phase, JAT-B1701 - Rev.C), SN170010	Dual Table
+0481981A-F	ZA/ZB Motor	Z-MOTOR rev.C, CPL. (3-phase, JAT-B1883 - A), SN170010	Dual Table
+0465421A-F	E-Chain YA	E-Chain YA (JAT-B1280, start from PA161009, PAL161003, PAL162009)	Dual Table(Unification for all Xpress/Nuvogo/Diamond)
+0465422A-F	E-Chain YB	E-Chain YB (JAT-B1281, start from PA161009, PAL161003, PAL162009)	Dual Table(Unification for all Xpress/Nuvogo/Diamond)
+0465423A-F	E-Chain ZA	E-Chain ZA (JAT-B1282, start from PA161009, PAL161003, PAL162009)	Dual Table(Unification for all Xpress/Nuvogo/Diamond)
+0465424A-F	E-Chain ZB	E-Chain ZB (JAT-B1283, start from PA161009, PAL161003, PAL162009)	Dual Table(Unification for all Xpress/Nuvogo/Diamond)
+0446541A-F	SIXAX Control	SIXAX controller (2-phase, Slow service motion. Not compatible with previous version, Start from PAL131001, PA131016)	Dual Table
+0446548A-F	Backplane	SIXAX controller backplane B1141 (Slow service motion. Not compatible with previous version, Start from PAL131001, PA131016)	Dual Table
+0446544A-F	E-Chain YA	E-Chain YA (JAT-B1570, slow service motion. Not compatible with previous version, start from PAL131001, PA131016)	Dual Table
+0446545A-F	E-Chain YB	E-Chain YB (JAT-B1571, slow service motion. Not compatible with previous version, start from PAL131001, PA131016)	Dual Table
+0446546A-F	E-Chain ZA	E-Chain ZA (JAT-B1572, slow service motion. Not compatible with previous version, start from PAL131001, PA131016)	Dual Table
+0446547A-F	E-Chain ZB	E-Chain ZB (JAT-B1573, slow service motion. Not compatible with previous version, start from PAL131001, PA131016)	Dual Table
+0415822A-F	SIXAX Control	SIXAX controller (JAT-B1700, PAL094002 ~ PAL123010, PA104021 ~ PA131015)	Dual Table
+0441042A	Backplane	SIXAX controller backplane B1140 for JAT-B1700	Dual Table
+0415823A-F	E-Chain YA	E-Chain YA (JAT-B1550, PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0415825A-F	E-Chain YB	E-Chain YB (JAT-B1551, PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0415826A-F	E-Chain ZA	E-Chain ZA (JAT-B1552, PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0415827A-F	E-Chain ZB	E-Chain ZB (JAT-B1553, PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0415828A	Y-Range Sensor	Sensor, Y-Range,Y1/2-A(B) (PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0415829A	Y-Vel. Sensor	Velocity sensor YA(B) (PAL094002 ~ PAL121003, PA104021 ~ PA121003)	Dual Table
+0441115A	E-Chain YA	E-Chain YA (PAL121008 ~ PAL123010, PA121008 ~ PA131015)	Dual Table
+0441117A	E-Chain YB	E-Chain YB (PAL121008 ~ PAL123010, PA121008 ~ PA131015)	Dual Table
+0441114A	E-Chain ZA	E-Chain ZA (PAL121008 ~ PAL123010, PA121008 ~ PA131015)	Dual Table
+0441116A	E-Chain ZB	E-Chain ZB (PAL121008 ~ PAL123010, PA121008 ~ PA131015)	Dual Table
+0401116A-F	SIXAX Control	SIXAX controller (Phototype, JAT-B1100, PAL082002,082003,082004,091001,093001)	Dual Table
+0403105A	E-Chain YA	E-Chain YA (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0403106A	E-Chain YB	E-Chain YB (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0403107A	E-Chain ZA	E-Chain ZA (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0403108A	E-Chain ZB	E-Chain ZB (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0415329A-F	Sensor YA(B)	Velocity sensor YA(B) (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0415330A-F	Sensor ZA(B)	Velocity sensor ZA(B) (Phototype, PAL082002,082003,082004,091001,093001)	Dual Table
+0446552A-F	Y1-Vel. Sensor	Velocity sensor Y1(A/B)	Dual Table
+0446553A-F	Y2-Vel. Sensor	Velocity sensor Y2(A/B)	Dual Table
+0446554A-F	Z1-Vel. Sensor	Velocity sensor Z1(A/B)	Dual Table
+0446555A-F	Z2-Vel. Sensor	Velocity sensor Z2(A/B)	Dual Table
+0365813A-F	Stage Encoder	Linear stage encoder	Single/Dual Table
+0467673A-F	Y Rails	Kit Y-linear guiding rails	Dual Table
+0440323	K1	K1 relay (24V/DC)	Dual Table
+0455550A	R1/R2	Ballast resistor	Dual Table
+0443263A-F	Control Unit 3	Control unit 3 assy (整組, SN higher than PAL131001/PA131016)	Xpress, Nuvogo
+0399387A-F	Control Unit SPA	Control unit SPA assy (整組, SN lower than PAL131001/PA131016)	Xpress, Nuvogo
+0362710A-F	Junction	Junction board	All
+0417733A-F	Junction HT	Junction HT board with wiring (Old PN 0391795A)	All
+0389222	C14	PLCmodule-C14	All
+0375925	C12	CANopen IO-C12 (Automation interface)	All
+073120-364-25-F	Safety Board	Safety board	Old Platform
+0363700A-F	Linear Stage	Linear guidance PLT1250 (Stage整組)	Single Table
+0366653A	Limit Switch	Limit switch (Front of stage)	Single Table
+0452795	Magnet	Magnet with foil (Stage中間磁鐵道)	??
+0441949A-F	SCJ Assy	SCJ-450-8-HT 2 assy, without light guide (整組)	Nuvogo, Xpress
+0417243A-F	SCJ Assy	SCJ-24"-8 assy, without SCJ, for sensor right (整組, Machine after 2010/Q2)	Paragon
+0417776A-F	SCJ Assy	SCJ-24"-8 assy, for sensor left (整組, Machine before 2010/Q2)	Paragon
+0414209A-F	SCJ Assy	SCJ-20"-3 assy, with light guide, without SCJ (整組, Machine after 2010/Q2)	Ultra
+0365465A-F	Metrology Jig	Scale-Metrology jig, for sensor left (Height=32.5mm, 整組, machine before 2010/Q2)	Paragon
+0417248A-F	Metrology Jig	Scale-Metrology jig, for sensor right (Height=37.5mm, 整組, machine after 2010/Q2)	Paragon
+0399609B-F	Metrology Jig	Scale-Metrology-HT jig (整組)	Xpress
+0389389A-F	Metrology Jig	Metrology jig 3MM (整組)	Ultra
+0459114A-F	Metrology Jig	Scale-Metrology-HT 26 jig (整組)	Nuvogo Fine serials
+0382060A-F	Light Guide	Light guide 20"(Metrology and SCJ use)	Ultra
+0365445A	Light Guide	Light guide	??Xpress
+0455076A-F	Finger Left	Edge alignment assy (Finger left, Flat, 靠板器平式)	Nuvogo
+0379866A-F	Finger Left	Edge alignment assy (Finger left, Flat, 靠板器平式)	Paragon, Ultra
+0367031A-F	Finger Left	Finger left (Left side, Oblique, old type, 靠板器斜式)	Paragon old, Ultra old
+0459609A-F	Finger Left	Finger left	Nuvogo Fine
+0456403A-F	Finger Right	Finger right	Nuvogo Fine
+0450574A-F	Finger Assy	Finger assy for mechanical Phi table(Right side, 靠板器, Old PN 0436767A-F)	Xpress
+0434307A	Finger Assy	Finger assy for pneumatic Phi table(Right side, 靠板器)	Xpress
+0365594A	Index Pin	Pin DIA 2.9mm (Master plate index pin, 定位Pin)	All
+0419284A	Table 36"	Table 36" for air bearing PHI	All
+0453387	Goggles	Goggles 355nm laser (透明護目鏡)	Tool
+0441958-F	Goggles	Nuvogo goggles 315nm-532nm laser (Orange)	Tool
+0455713A-F	JM202	Three hole target	Tool
+073013-JM204	Beam Blocker	Beam blocker	Tool
+073013-352-11-F	Rider	Rider	Tool
+0481729A-F	Sensor Holder	Sensor holder PM10X for measure laser power	Nuvogo only
+0464851A	Collimator Jig	Collimator adjustment blocks for move collimator	Nuvogo only
+0458380A-F	Camera Tool	Camera Tool	Nuvogo only
+0330547	扭力板手	Torque wrench (100-500NCM)	Tool
+0395331	Johnson Block	Johnson block 32 pcs	Tool
+0330609	水平儀	Precision level	Tool
+0369438	Fiber Microscope	Fiber optics microscope CL-200 (Magnification 200x)	Tool
+0387293A	Adapter	Adapter for fiber microscope CL-200	Tool
+0330551-F	Tweezers	Tweezers, crochet hook shape	Tool
+0388644-F	Power Meter	FIELDMAXII-TO, laser power meter	Tool
+0388645-F	PM10X	Power sensor PM10X	Tool
+0388646-F	PS19	Power sensor PS19	Tool
+0424555-F	PS19Q-USB	Power sensor PS19Q-USB	Tool
+0330745-F	三用電表	Digital voltage meter	Tool
+0330747-F	Oscilloscope	Oscilloscope TEKTRONIX TDS220	Tool
+0367526	TIXI Modem	Tixi message modem at V.90-OL	Tool
+0346882	Frequency Counter	FRQ counter,hand-held,1-3GHz	Tool
+0419691	Depth gauge	Depth gauge 300MM (深度規)	Tool
+0392121A-F	Alignment Jig	Alignment jig 60 (鏡片校正器)	Tool
+0378268B-F	Cable Xilinx	Platform cable USB II (Xilinx)	Tool
+073020-921-25	Cable 921	Cable assy 921 (Modulator driver)	Tool
+073020-922-25	Cable 922	Cable assy 922 (Sensor LP)	Tool
+073020-923-25	Cable 923	Cable assy 923 (Modulator driver)	Tool
+073020-924-25	Cable 924	Cable assy 924 (X measure)	Tool
+073020-927-25	Cable 927	Cable assy 927 (RS232)	Tool
+0378830A	Cable 599	Cable assy 599 (Ecolin, Ecohall and Ecostep)	Tool
+21115101510	Grease	Precision oil 2098318 N, clock oil (Plotter)	Tool
+0367528	Grease Gun	Grease gun MG70,235L (黃油槍)	Tool
+0479174	Attenuator 6W	Attenuator 6W,20dB,50Ohms for Nuvogo use, SN160010	Tool
+0347270	Attenuator 1W	Attenuator 1W,20dB,50Ohms	Tool
+0410051A-F	Rescue HD	USB rescue hard disk drive	Tool
+0481427A-F	Rescue USB	USB rescue flash drive 128G, SN160020	Tool
+0418825A-F	Crane	Crane tool	Tool
+0408062A-F	Y Scale Jig	Y-CALIBRATION SCALE 26", PACKED	Tool
+0392694A-F	Scan Bow Jig	Scan bow jig 20" (Ultra)	Tool
+0409428A-F	Scan Bow Jig	Scan bow jig 24" (Paragon 6/8/9xxx and Xpress)	Tool
+0390107A	Light Barrier Jig	Light barrier adjustment jig	Tool
+0457701A-F	XY Mapping	Panel glass targets with case (XY mapping glass for Diamond)	Tool
+0479148A	24" GPP	Tool GPP 530x630 (073514-JM060–A, Paragon Ultra/Ultra 300)	Tool
+0478970A	26" GPP	Tool GPP 615x660 (073914-JM010–A, Paragon Xpress/Xpress 50)	Tool
+0477963A	32" GPP	Tool GPP 650x810 (074114-JM001–A, Nuvogo XL/Nuvogo Fine)	Tool
+0350756A-F	UV Marker	UV-marker-old (standard)	All
+0452999A-F	UV Marker	UV-marker-old-AA-BB (table A)	All
+0472710A-F	UV Marker 2.1	UV-marker-new (standard)	All
+0472711A-F	UV Marker 2.2	UV-marker-new-AA-BB (table A)	All
+0362808A	UVM Cable	UVM cable(C528, 8 connectors)	All
+0448631A-F	UVM Mark Add-On	UVM mark 5mm (UVM Mark Add-On stickers)	All
+0495536A-F	Protrusions HV1	Protrusions HV1	Nuvogo
+0495537A-F	Protrusions HV2	Protrusions HV2	Nuvogo Fine, XL
+0485415A-F	Filter Chiller	Additional water filter return flow (FCO 25262)	Nuvogo All
+0470297A-F	Beam Tracking	Upgrade Kit - Beam Tracking (FCO 24414)	Nuvogo
+0454609A	Plate Right	Upgrade Kit - Plate Right (FCO 24300)	Nuvogo
+0466450A-F	XMS Support	Upgrade Kit - XMS Support (FCO 24076)	Nuvogo
+0472043A-F	VIS Valve	Upgrade Kit - Change VIS in Nuvogo (FCO 23781)	Nuvogo, Diamond
+0450926A-F	TRM Fan	Upgrade Kit - Front Panel Fan TRM 4.X (FCO 24177)	TRM 4.X
+0464192A-F	Dual Vacuum 220V	Upgrade Kit - Dual Vacuum PUMP PW-220 (for Paragon 220V-480V)	Dual Table
+0464190A-F	Dual Vacuum 110V	Upgrade Kit - Dual Vacuum PUMP PW-110 (for Paragon 185V-415V)	Dual Table
+0455632A-F	Active Suction	Upgrade Kit - ACTIVE SUCTION (FCO 23446)	All
+0441327A-F	Cover C	Upgrade Kit - Cover C (With ACTIVE SUCTION, FCO 22742)	All
+0456054A-F	UVM Add-On	Upgrade Kit - UV Marker Add-on (FCO 23416)	All
+0452236A-F	UVM Add-On	Upgrade Kit - UVM ADD ON 8 Xpress MECH PHI	Xpress
+0452239A-F	UVM Add-On	Upgrade Kit - UVM ADD ON 8 Xpress AIR PHI	Xpress
+0426747A-F	KVM Xpress	FCO Kit KVM Xpress for connect automation (FCO 21800)	Xpress
+0401513A-F	Polygon Filter	Upgrade Kit - Polygon micro filter for compress oil	All
+0440370A	Automation	Upgrade Kit - Automation (New platform+, PCB Junction HT, PILZ door switch)	Paragon, Ultra
+0394768A	Automation	Upgrade Kit - Automation (New platform+, PCB Junction HT, Mechanical door switch)	Paragon, Ultra
+0394526A-F	Automation	Upgrade Kit - Automation (New platform, PCB extend Junction)	Paragon, Ultra
+0380191A	Automation	Upgrade Kit - Automation (Old platform, PCB Junction)	Paragon, Ultra
+0406972A	Polygon Brake	Upgrade Kit - Polygon Brake Paragon (FCO 20353)	Paragon
+0406975A	Polygon Brake	Upgrade Kit - Polygon Brake Paragon (FCO 20353)	Ultra
+0403692A	UG CCD-2(3)	Upgrade Kit - Paragon to CCD IR-Camera(??3 to 3-IR)	TBD
+0385098A-F	UG CCD-1	Upgrade Kit - Upgrade from CCD-1 to CCD-2 (FCO 15943)	CCD-1
+0410048A-F	Tube Y	Vacuum tube (Y axis tube with 10 plastic ring, 600mm)	Dual Table
+0339555-F	Vacuum Pump	Vacuum pump (220VAC, most of use, 4M³/MIN, 0.2BAR)	All
+0353404A-F	Vacuum Pump	Vacuum pump (110VAC, 50/60Hz)	All
+0353104	Vacuum Pump	Vacuum pump (CENT,4M³/MIN,0.2BAR), maybe 110VAC	All
+0342493	Release Valve	Vacuum release valve (180MBAR)	All
+0369465	Release Valve	Vacuum release valve (150MBAR)	All
+0362278A	Vac. Valve Assy	Vacuum valve assy with rotary ball valve (電磁閥+球閥, 整組)	Single Table
+0399956A-F	Vac. Valve Assy	Vacuum valve assy with rotary ball valve (雙電磁閥+雙球閥, 整組)	Dual Table
+0416429A-F	Solenoid Assy	Namur valve assy (Solenoid valve assy, w/o rotary ball valve, 電磁閥控制組, 無球閥, FESTO VSNB-FC-M52-M-G14-P2)	Dual Table
+0484145A-F	Solenoid Assy	Festo_Namurventil assy (Solenoid valve assy with wire, w/o rotary ball valve, 電磁閥控制組, 無球閥)	Dual Table
+0365363	Ball Valve	Vacuum rotary ball valve (控制吸氣與不吸氣的球閥)	All
+0464403-F	Pipe	Vacuum pipe (Pump to machine)	All
+0338722	Silencer	Vacuum silencer (消音器)	All
+0338312	Connector	Connector between vauuum pump and pipe	All
+0350017A-F	Vacuum Box	Vacuum control box 208/120 VAC (110VAC vacuum pump use)	All
+0344906A-F	Vacuum Box	Vacuum control box 400/230 VAC (220VAC vacuum pump use)	All
+0474852-F	Phase Detector	For vacuum control box 208/120 VAC (RM22TR31, 8A, 200~240VAC)	Vacuum control box 208/120 VAC
+0474853-F	Phase Detector	For vacuum control box 400/230 VAC (RM22TR33, 8A, 380~480VAC)	Vacuum control box 400/230 VAC
+0362272A-F	Tube Holder	Tube holder complete	All
+40013501A	TA-Table&Z Chamber	Vacuum chamber 4D for connect TA Y&Z tube (TA-吸真空氣管YZ聯結器)	Dual Table
+40013458A	TB-Table&Z Chamber	Vacuum chamber 3D for connect TB Y&Z tube (TB-吸真空氣管YZ聯結器)	Dual Table
+0399758A-F	TA-Y&Z Chamber	Vacuum chamber 6 for connect TA Y&Z tube (TA-吸真空氣管YZ聯結器)	Dual Table
+0399767A-F	TB-Y&Z Chamber	Vacuum chamber 5 for connect TB Y&Z tube (TB-吸真空氣管YZ聯結器)	Dual Table
+0414957A-F	Vacuum Chamber	Vacuum chamber for connect Table and Y tube (吸真空檯面與Y氣管聯結器)	Single Table
+0316600	VIS 調節閥	VIS regulator valve (調節閥)	All
+0399197-F	VIS 緩衝墊	VIS air cushion (緩衝墊, front, bigger)	Dual Table
+0399199-F	VIS 緩衝墊	VIS air cushion (緩衝墊, left rear/right rear, smaller)	Dual Table
+0324379	VIS 緩衝墊	VIS air cushion (緩衝墊)	Single Table
+0324163	VIS Micro Switch	VIS micro switch	All model
+0399317A-F	VIS Valve Assy	Regulator valve assy (調節閥控制組, 整組)	Dual Table
+0472912A	VIS Valve Assy	VIS regulation valve Front complete (整組, FCO 23781)	Nuvogo, Diamond
+0472902A	VIS Valve Assy	VIS regulation valve Right complete (整組, FCO 23781)	Nuvogo, Diamond
+0472913A	VIS Valve Assy	VIS regulation valve Left complete (整組, FCO 23781)	Nuvogo, Diamond
+0387022	VOC Kit	VOC sampling (Standard for new installation)	All
+0387023	NH3 Kit	NH3 sampling (Ammonia, 氨, 鹼姓)	All
+0387024	SO2 Kit	SO2 sampling (Sulfur dioxide, 二氧化硫, 酸性)	All
+0362711A-F	X Sensor	X Sensor board	All
+0441457A	X Sensor 3	X Sensor 3 board	All
+0450454A-F	X Sensor 4.1	X Sensor 4.1 board with cover (Optimized for pulse laser)	Xpress 50, Ultra300
+0464215A-F	X Sensor 4.2	X Sensor 4.2 board with cover (Optimized for continuous laser)	Nuvogo
+0464970A-F	XMS Support	X_Measurement support	Nuvogo
+0393467A	X Sensor Cable	X Sensor Cable 37-511	Xpress
+0449777A-F	X Sensor Fiber	X Sensor Cable 37-395 (Fiber of X sensor, 5.5 meter)	Xpress 50
+0457439A-F	X Sensor Fiber	X Sensor Cable 623 (Fiber of X sensor, 1.35 meter)	Ultra 300
+0448385A	X Sensor Fiber	X Sensor Cable 39-331 (Fiber of X sensor, 2.6 meter)	Nuvogo
+0432128A-F	X Ruler	X Ruler (2mil/2mil)	Paragon
+0432129A-F	X Ruler	X Ruler (60um/60um)	Ultra 60
+0432130A-F	X Ruler	X Ruler (30um/30um)	Ultra 100/200
+0432131A-F	X Ruler	X Ruler (2mil/2mil)	Xpress
+0441040A-F	X Ruler	X Ruler (??/??)	Nuvogo
+0454309A-F	X Ruler	X Ruler (X-scale, glued Active 074113-285-11-A)	Nuvogo Fine 10/Infinitum`;
+
+// ═══════════════════════════════════════════════
+//  狀態
+// ═══════════════════════════════════════════════
+let ldiData = [];   // [{pn, alias, desc, model, src:'ldi'}]
+let bmiData = [];   // [{pn, alias, desc, model, src:'bmi'}]
+let currentTab = 'ldi';  // 'ldi' | 'bmi' | 'all'
+let bmiLoaded = false;
+let bmiDismissed = false;
+let fruFilter = 'all';  // 'all' | 'FRU900L' | 'FRU900D' | 'FRU900F' | 'FRU900H'
+let currentVisibleResults = [];  // 目前篩選出的完整結果（供「複製全部」使用，不受 300 筆渲染上限影響）
+
+// ── 解析 ldi_parts.txt 格式文字 ──
+function parseTxt(raw, src) {
+  const lines = raw.split('\n');
+  const result = [];
+  const seen = new Set();
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t || t.startsWith('#') || t.startsWith('[') || t.includes('parts_version')) continue;
+    const cols = t.split('\t').map(c => c.trim());
+    if (cols.length < 2) continue;
+    const pn = cols[0] || '';
+    // LDI 格式 4 欄: pn | alias | desc | model
+    // BMI 格式 6 欄: NO | Part_Name | Manufacturer | Catalog_number | Orbotech_PN | model
+    const isBmi    = src === 'bmi';
+    const alias    = isBmi ? ''              : (cols[1] || '');
+    const desc     = isBmi ? (cols[1] || '') : (cols[2] || '');
+    const catalog  = isBmi ? (cols[2] || '') : '';
+    const orbotech = isBmi ? (cols[3] || '') : '';
+    const mfr      = isBmi ? (cols[4] || '') : '';
+    const model    = isBmi ? (cols[5] || 'DLU900') : (cols[3] || '');
+    if (!pn) continue;
+    const key = src + '|' + pn.toUpperCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({ pn, alias, desc, catalog, orbotech, mfr, model, src,
+      _low: (pn+' '+alias+' '+desc+' '+catalog+' '+orbotech+' '+mfr+' '+model).toLowerCase() });
+  }
+  return result;
+}
+
+// ── 自訂料號（存於 localStorage）──
+function getCustomParts() {
+  try {
+    return JSON.parse(localStorage.getItem('customParts') || '[]');
+  } catch (e) {
+    console.error('讀取自訂料號失敗', e);
+    return [];
+  }
+}
+
+function saveCustomPartsList(parts) {
+  try {
+    localStorage.setItem('customParts', JSON.stringify(parts));
+  } catch (e) {
+    console.error('儲存自訂料號失敗', e);
+  }
+}
+
+// ── 初始化 LDI 資料 ──
+function initLDI() {
+  const baseLdi = parseTxt(LDI_RAW, 'ldi');
+  const customParts = getCustomParts();
+  const customLdi = customParts
+    .filter(p => p.src === 'ldi')
+    .map(p => ({
+      pn: p.pn, alias: p.name || '', desc: p.desc || '', catalog: '', orbotech: '', mfr: '',
+      model: p.model || '', src: 'ldi', isCustom: true,
+      _low: (p.pn + ' ' + (p.name||'') + ' ' + (p.desc||'') + ' ' + (p.model||'')).toLowerCase()
+    }));
+  ldiData = [...baseLdi, ...customLdi];
+  document.getElementById('ldiCount').textContent = ldiData.length;
+  updateAllCount();
+}
+
+// ── 將自訂 BMI 料號併入 bmiData ──
+function mergeCustomBmi() {
+  const customParts = getCustomParts();
+  const customBmi = customParts
+    .filter(p => p.src === 'bmi')
+    .map(p => ({
+      pn: p.pn, alias: '', desc: p.desc || p.name || '', catalog: '', orbotech: '', mfr: '',
+      model: p.model || 'DLU900', src: 'bmi', isCustom: true,
+      _low: (p.pn + ' ' + (p.desc||p.name||'') + ' ' + (p.model||'')).toLowerCase()
+    }));
+  // 移除舊的自訂 BMI 項目避免重複，再重新加入
+  bmiData = bmiData.filter(r => !r.isCustom);
+  bmiData = [...bmiData, ...customBmi];
+  document.getElementById('bmiCount').textContent = bmiData.length;
+  updateAllCount();
+}
+
+function updateAllCount() {
+  document.getElementById('allCount').textContent = ldiData.length + bmiData.length;
+}
+
+// ── 新增料號面板收合／展開 ──
+function toggleAdminPanel(forceState) {
+  const panel = document.getElementById('adminPanel');
+  const collapsed = typeof forceState === 'boolean' ? !forceState : !panel.classList.contains('collapsed');
+
+  panel.classList.toggle('collapsed', collapsed);
+
+  try {
+    localStorage.setItem('adminPanelCollapsed', collapsed ? '1' : '0');
+  } catch (e) { /* no-op */ }
+}
+
+// ── Tab 切換 ──
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabLDI').className = 'tab' + (tab === 'ldi' ? ' active-ldi' : '');
+  document.getElementById('tabBMI').className = 'tab' + (tab === 'bmi' ? ' active-bmi' : '');
+  document.getElementById('tabALL').className = 'tab' + (tab === 'all' ? ' active-ldi' : '');
+  document.getElementById('tabFAV').className = 'tab' + (tab === 'fav' ? ' active-fav' : '');
+
+  // FRU 分類篩選列：只在 BMI tab 顯示
+  const fruBar = document.getElementById('fruFilter');
+  if (tab === 'bmi') {
+    fruBar.classList.add('show');
+  } else {
+    fruBar.classList.remove('show');
+    fruFilter = 'all';
+    updateFruChips();
+  }
+
+  // 如果切到 BMI 或 ALL 且未載入且未略過，顯示載入面板
+  const panel = document.getElementById('bmiLoadPanel');
+  if ((tab === 'bmi' || tab === 'all') && !bmiLoaded && !bmiDismissed) {
+    panel.classList.add('show');
+  } else {
+    panel.classList.remove('show');
+  }
+
+  render();
+}
+
+// ── FRU 分類篩選 ──
+function setFruFilter(cat) {
+  fruFilter = cat;
+  updateFruChips();
+  render();
+}
+
+function updateFruChips() {
+  document.querySelectorAll('.fru-chip').forEach(el => el.classList.remove('active'));
+  const target = fruFilter === 'all' ? document.querySelector('.all-chip') : document.getElementById('chip-' + fruFilter);
+  if (target) target.classList.add('active');
+}
+
+// ── 收藏功能（存於 localStorage） ──
+function getFavorites() {
+  try {
+    return JSON.parse(localStorage.getItem('favoriteParts') || '[]');
+  } catch (e) {
+    console.error('讀取收藏失敗', e);
+    return [];
+  }
+}
+
+function saveFavorites(favs) {
+  try {
+    localStorage.setItem('favoriteParts', JSON.stringify(favs));
+  } catch (e) {
+    console.error('儲存收藏失敗', e);
+  }
+}
+
+function isFavorite(src, pn) {
+  return getFavorites().some(f => f.src === src && f.pn === pn);
+}
+
+function toggleFavorite(src, pn) {
+  let favs = getFavorites();
+  const idx = favs.findIndex(f => f.src === src && f.pn === pn);
+  if (idx === -1) {
+    favs.push({ src, pn });
+    saveFavorites(favs);
+    showToast('⭐ 已加入收藏');
+  } else {
+    favs.splice(idx, 1);
+    saveFavorites(favs);
+    showToast('已取消收藏');
+  }
+  updateFavCount();
+  render();
+}
+
+function updateFavCount() {
+  const el = document.getElementById('favCount');
+  if (el) el.textContent = getFavorites().length;
+}
+
+// ── 取得目前資料集 ──
+function getData() {
+  let base;
+  if (currentTab === 'ldi') return ldiData;
+  if (currentTab === 'bmi') base = bmiData;
+  else if (currentTab === 'fav') {
+    const favs = getFavorites();
+    const all = [...ldiData, ...bmiData];
+    // 依收藏順序排列，找不到對應資料的收藏項目（例如自訂料號被刪除）會自動略過
+    return favs
+      .map(f => all.find(r => r.src === f.src && r.pn === f.pn))
+      .filter(Boolean);
+  }
+  else base = [...ldiData, ...bmiData];
+
+  // BMI tab 套用 FRU 分類篩選
+  if (currentTab === 'bmi' && fruFilter !== 'all') {
+    return base.filter(r => r.pn.toUpperCase().startsWith(fruFilter));
+  }
+  return base;
+}
+
+// ── 高亮關鍵字 ──
+function highlight(text, keywords) {
+  if (!keywords.length) return escHtml(text);
+  let s = escHtml(text);
+  for (const kw of keywords) {
+    const re = new RegExp(escRegex(escHtml(kw)), 'gi');
+    s = s.replace(re, m => '<mark>' + m + '</mark>');
+  }
+  return s;
+}
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function escJsStr(s) {
+  if (!s) return '';
+  return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
+}
+function escRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+}
+
+// ── 渲染 ──
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const keywords = q ? q.split(/\s+/).filter(Boolean) : [];
+  const data = getData();
+
+  let visible = [];
+  if (keywords.length === 0) {
+    visible = data;
+  } else {
+    visible = data.filter(r => keywords.every(k => r._low.includes(k)));
+  }
+
+  const list = document.getElementById('resultList');
+  const stats = document.getElementById('statsBar');
+  const copyAllBtn = document.getElementById('copyAllBtn');
+
+  if (visible.length === 0) {
+    const isFavTab = currentTab === 'fav';
+    list.innerHTML = `<div class="empty">
+      <div class="empty-icon">${isFavTab ? '⭐' : '🔍'}</div>
+      <div class="empty-text">${isFavTab ? '尚未收藏任何料號' : '找不到符合的料號'}</div>
+      <div class="empty-sub">${isFavTab ? '在料號卡片上點擊 ⭐ 即可加入收藏' : '請嘗試其他關鍵字'}</div>
+    </div>`;
+    stats.textContent = '找到 0 筆';
+    copyAllBtn.classList.remove('show');
+    currentVisibleResults = [];
+    return;
+  }
+
+  // 記住目前篩選結果，供「複製全部」使用（複製完整篩選結果，不受 300 筆渲染上限影響）
+  currentVisibleResults = visible;
+  // 只有實際輸入關鍵字篩選、且結果數量合理時才顯示複製按鈕，避免誤觸複製整庫 900 多筆
+  copyAllBtn.classList.toggle('show', keywords.length > 0 && visible.length <= 200);
+
+  const RENDER_LIMIT = 300;
+  const isTruncated = visible.length > RENDER_LIMIT;
+
+  if (isTruncated) {
+    stats.textContent = keywords.length
+      ? `找到 ${visible.length} 筆，僅顯示前 ${RENDER_LIMIT} 筆（共 ${data.length} 筆）`
+      : `共 ${visible.length} 筆資料，僅顯示前 ${RENDER_LIMIT} 筆`;
+  } else {
+    stats.textContent = keywords.length
+      ? `找到 ${visible.length} 筆（共 ${data.length} 筆）`
+      : `共 ${visible.length} 筆資料`;
+  }
+
+  // 只渲染前 300 筆以保持效能
+  const show = visible.slice(0, RENDER_LIMIT);
+  const isBmiClass = r => r.src === 'bmi' ? ' bmi-item' : '';
+  const srcTag = r => currentTab === 'all'
+    ? `<span class="src-tag ${r.src}">${r.src.toUpperCase()}</span>` : '';
+  const customActions = r => {
+    if (!r.isCustom) return '';
+    return `
+      <span class="custom-badge">自訂</span>
+      <div class="item-actions">
+        <button class="item-action-btn" onclick="openEditModal('${r.src}', '${escJsStr(r.pn)}')" title="編輯">✏️</button>
+        <button class="item-action-btn delete-btn" onclick="deleteCustomPart('${r.src}', '${escJsStr(r.pn)}')" title="刪除">🗑️</button>
+      </div>`;
+  };
+  const favButton = r => {
+    const fav = isFavorite(r.src, r.pn);
+    return `<button class="item-action-btn fav-btn${fav ? ' is-fav' : ''}" onclick="toggleFavorite('${r.src}', '${escJsStr(r.pn)}')" title="${fav ? '取消收藏' : '加入收藏'}">${fav ? '⭐' : '☆'}</button>`;
+  };
+  const topRight = r => {
+    const tag = srcTag(r);
+    const actions = customActions(r);
+    const fav = favButton(r);
+    return `<div class="item-topright">${tag}${fav}${actions}</div>`;
+  };
+
+  list.innerHTML = show.map(r => `
+    <div class="item${isBmiClass(r)}">
+      ${topRight(r)}
+      <div class="item-header">
+        <div class="pn" onclick="copyText('${escJsStr(r.pn)}', event)" title="點擊複製料號">${highlight(r.pn, keywords)}</div>
+        <div class="alias">${highlight(r.alias, keywords)}</div>
+      </div>
+      <div class="desc">${highlight(r.desc, keywords)}</div>
+      ${r.catalog ? `<div class="bmi-extra"><span class="bmi-label">Catalog</span><span class="bmi-val">${highlight(r.catalog, keywords)}</span></div>` : ''}
+      ${r.orbotech ? `<div class="bmi-extra"><span class="bmi-label">Orbotech P/N</span><span class="bmi-val orbotech-pn" onclick="copyText('${escJsStr(r.orbotech)}', event)" title="點擊複製 Orbotech P/N">${highlight(r.orbotech, keywords)}</span></div>` : ''}
+      ${r.mfr ? `<div class="bmi-extra"><span class="bmi-label">製造商</span><span class="bmi-val">${highlight(r.mfr, keywords)}</span></div>` : ''}
+      <span class="model-badge">${highlight(r.model, keywords)}</span>
+    </div>`).join('');
+
+  if (isTruncated) {
+    list.innerHTML += `<div class="truncate-hint">
+      <span class="truncate-hint-icon">📋</span>
+      <div>
+        <div class="truncate-hint-title">還有 ${visible.length - RENDER_LIMIT} 筆未顯示</div>
+        <div class="truncate-hint-sub">為了流暢度，僅顯示前 ${RENDER_LIMIT} 筆結果，請輸入更多關鍵字縮小搜尋範圍</div>
+      </div>
+    </div>`;
+  }
+}
+
+// ── 鍵盤快捷鍵：ESC 關閉目前開啟的 Modal ──
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+
+  const editModal = document.getElementById('editModal');
+  const confirmModal = document.getElementById('confirmModal');
+
+  if (confirmModal.classList.contains('show')) {
+    // 確認對話框開著時，ESC 視同點擊「取消」
+    document.getElementById('confirmCancelBtn').click();
+  } else if (editModal.classList.contains('show')) {
+    closeEditModal();
+  }
+});
+
+// ── 搜尋（debounce：停止打字 150ms 後才重繪列表，避免每個按鍵都重建整個 DOM） ──
+let searchDebounceTimer = null;
+document.getElementById('searchInput').addEventListener('input', function() {
+  // 清除按鈕的顯示/隱藏需要即時反應，不受 debounce 影響
+  const hasVal = this.value.length > 0;
+  document.getElementById('clearBtn').classList.toggle('visible', hasVal);
+
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(render, 150);
+});
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearBtn').classList.remove('visible');
+  clearTimeout(searchDebounceTimer);
+  render();
+}
+
+// ── 載入 BMI 檔案 ──
+function loadBmiFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      bmiData = parseTxt(ev.target.result, 'bmi');
+      bmiLoaded = true;
+      mergeCustomBmi();
+      document.getElementById('bmiLoadPanel').classList.remove('show');
+      showToast(`✅ 已載入 ${bmiData.length} 筆 BMI 料號`);
+      render();
+    } catch(err) {
+      showToast('❌ 載入失敗：' + err.message);
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+  e.target.value = '';
+}
+
+function dismissBmiPanel() {
+  bmiDismissed = true;
+  document.getElementById('bmiLoadPanel').classList.remove('show');
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── 點擊複製料號 / Orbotech P/N ──
+let copyTipTimer = null;
+function copyText(text, event) {
+  if (!text) return;
+  const tip = document.getElementById('copyTip');
+
+  if (event) {
+    tip.style.left = Math.min(event.clientX, window.innerWidth - 180) + 'px';
+    tip.style.top = (event.clientY - 44) + 'px';
+    tip.style.transform = '';
+  } else {
+    tip.style.left = '50%';
+    tip.style.top = '50%';
+    tip.style.transform = 'translateX(-50%) translateY(-8px)';
+  }
+
+  const showTip = () => {
+    tip.textContent = '📋 已複製：' + text;
+    tip.classList.add('show');
+    clearTimeout(copyTipTimer);
+    copyTipTimer = setTimeout(() => tip.classList.remove('show'), 1600);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showTip).catch(() => fallbackCopy(text, showTip));
+  } else {
+    fallbackCopy(text, showTip);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) { /* no-op */ }
+  ta.remove();
+  onDone();
+}
+
+// ── 複製目前篩選出的所有結果（用 Tab 分隔，方便直接貼到 Excel） ──
+function copyAllResults() {
+  if (!currentVisibleResults.length) {
+    showToast('⚠️ 目前沒有可複製的結果');
+    return;
+  }
+
+  const lines = currentVisibleResults.map(r => {
+    const desc = r.desc || r.alias || '';
+    return `${r.pn}\t${desc}\t${r.model || ''}`;
+  });
+  const text = lines.join('\n');
+
+  const finish = () => {
+    showToast(`📋 已複製 ${currentVisibleResults.length} 筆料號清單（可直接貼到 Excel）`);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+  } else {
+    fallbackCopy(text, finish);
+  }
+}
+
+
+// ═════════ BMI 內嵌資料 ═════════
+const BMI_RAW = String.raw`####################################################################################################
+#   bmi_parts.txt - 由 parse_bmi_fru.py 從 2018_BMI_DLU900_Series_FRU_List.xls 自動生成
+#   格式: NO(FRU) <TAB> Part_Name <TAB> Manufacturer <TAB> Catalog_number <TAB> Orbotech_PN <TAB> match_model
+####################################################################################################
+#
+parts_version = 20260525
+#
+[BMI DLU900 FRU List]
+#NO(FRU)	Part_Name	Manufacturer	Catalog_number	Orbotech_PN	match_model
+#===================================================================================================
+FRU900L-1	REVERSIBLE MOTOR	S9R60GBH-S12	0442176-F	SPG	DLU900
+FRU900L-1_1	REVERSIBLE MOTOR	S9I40GTH	No	SPG	DLU900
+FRU900L-2	GEARHEAD	S9KC9BH	0442172-F	SPG	DLU900
+FRU900L-2_1	GEARHEAD	S9KB9BH	0442170-F	SPG	DLU900
+FRU900L-3	REVERSIBLE MOTOR	S7R15GB-ES12	0442161-F	SPG	DLU900
+FRU900L-4	GEARHEAD	S7KA15B	0442159-F	SPG	DLU900
+FRU900L-5	AC MOTOR	SRB02	0439335-F	SPG	DLU900
+FRU900L-6	SERVO MOTOR	HC-KFS043B	0421840-F	MITSUBISHI	DLU900
+FRU900L-6-1	SERVO MOTOR	HF-KP43B	0458068-F	MITSUBISHI	DLU900
+FRU900L-6-2	SERVO MOTOR	HG-KN43B	0458068-F	MITSUBISHI	DLU900
+FRU900L-7	SERVO MOTOR	HC-KFS073B	0421833-F	MITSUBISHI	DLU900
+FRU900L-7-1	SERVO MOTOR	HF-KP73B	0458069-F	MITSUBISHI	DLU900
+FRU900L-7-2	SERVO MOTOR	HF-KN73BJ	0458069-F	MITSUBISHI	DLU900
+FRU900L-8	SERVO DRIVE	MR-J2S-40A	0430317-F	MITSUBISHI	DLU900
+FRU900L-8-1	SERVO DRIVE	MR-J3-40A	0458076-F	MITSUBISHI	DLU900
+FRU900L-8-2	SERVO DRIVE	MR-JE-40B	0458076-F	MITSUBISHI	DLU900
+FRU900L-9	SERVO DRIVE	MR-J2S-70A	0430330-F	MITSUBISHI	DLU900
+FRU900L-9-1	SERVO DRIVE	MR-J3-70A	0458077-F	MITSUBISHI	DLU900
+FRU900L-9-2	SERVO DRIVE	MR-JE-70B	0458077-F	MITSUBISHI	DLU900
+FRU900L-10	REDUCER	PLFE090-40-2DAN-HC-KFS073B	0442150-F	NEUGART	DLU900
+FRU900L-10-1	REDUCER	ID90-L3-60-P2-OP2	0442150-F	SPN	DLU900
+FRU900L-10-2	REDUCER	ID90-L3-70-P2-OP2	0442150-F	SPN	DLU900
+FRU900L-10-3	REDUCER	PD090-050 HG-KN73	0442150-F	APEX	DLU900
+FRU900L-11	AIR CYLINDER	CDQ2B40-20DM-A73	0442069-F	SMC	DLU900
+FRU900L-12	AIR CYLINDER	CDM2D25-40/I-032B	0442055-F	SMC	DLU900
+FRU900L-13	AIR CYLINDER	CDQ2WB20-KRC0131-10D-A73	0442072-F	SMC	DLU900
+FRU900L-13_1	AIR CYLINDER	CDQ2KB20-10DZ-A	0451224-F	SMC	DLU900
+FRU900L-14	AIR CYLINDER	CDQ2A20-40DM-A73	0442061-F	SMC	DLU900
+FRU900L-15	AIR CYLINDER	CQ2WB20-KRC0132-10D	0442082-F	SMC	DLU900
+FRU900L-15_1	AIR CYLINDER	CQ2KB20-10D	0451223-F	SMC	DLU900
+FRU900L-16	AIR CYLINDER	CJ2B10-30	0451225-F	SMC	DLU900
+FRU900L-17	AIR CYLINDER	CDQ2A80-250DC	0442066-F	SMC	DLU900
+FRU900L-18	EJECTOR	ZL112	0378817-F	SMC	DLU900
+FRU900L-19	EJECTOR	PSA-V-01	0450935-F	AUTONICS	DLU900
+FRU900L-20	SOLENOIDE VALVE	SY5120-5G-01	0378877-F	SMC	DLU900
+FRU900L-20-1	SOLENOIDE VALVE	SY5120-5LZ-01	0378877-F	SMC	DLU900
+FRU900L-21	SOLENOIDE VALVE	SY5220-5G-01	0442195-F	SMC	DLU900
+FRU900L-21-1	SOLENOIDE VALVE	SY5220-5LZ-01	0442195-F	SMC	DLU900
+FRU900L-22	MANIFOLD	SS5Y5-20-4	0378895-F	SSEC	DLU900
+FRU900L-23	MANIFOLD	SS5Y5-20-5	0378896-F	SSEC	DLU900
+FRU900L-24	REGULATOR	AW3000-03BDG	0378899-F	SMC	DLU900
+FRU900L-25	SHAFT SUPPORT	SF16	0442181-F	KASCO	DLU900
+FRU900L-26	SHAFT SUPPORT	SF20	0442182-F	KASCO	DLU900
+FRU900L-27	SHAFT SUPPORT	SF25	0442183-F	KASCO	DLU900
+FRU900L-28	FLOATING JOINT	TJF20	0442199-F	TPC	DLU900
+FRU900L-29	FLOATING JOINT	TJF40	0378911-F	TPC	DLU900
+FRU900L-30	FLOATING JOINT	FJMA16	0442091-F	MISUMI	DLU900
+FRU900L-31	LM GUIDE(assembly)	MSA15E2SS-570L	0442137-F	PMI	DLU900
+FRU900L-32	BALL SCREW	GE1520AS-0570	0450933-F	KURODA	DLU900
+FRU900L-32_1	BALL SCREW	HIR1520AS-0570	0450933-F	ISSOKU	DLU900
+FRU900L-33	TIMMING BELT	L075 1800L(OPEN)	0421834-F	MITSUBOSHI	DLU900
+FRU900L-34	TIMMING BELT	124L075	0421839-F	MITSUBOSHI	DLU900
+FRU900L-35	TIMMING BELT(RR,RF Type)	S5M2255-W12.5	0442158-F	MITSUBOSHI	DLU900
+FRU900L-35-1	TIMMING BELT(RS Type)	S5M2145-W12.5	0460085-F	MITSUBOSHI	DLU900
+FRU900L-36	LINEAR BUSH	LMK25LUU	0442113-F	THK	DLU900
+FRU900L-37	LINEAR BUSH	LMK20UU	0442112-F	THK	DLU900
+FRU900L-38	LINEAR BUSH	LMK16LUU	0442111-F	THK	DLU900
+FRU900L-39	LINEAR BUSH	LMK30LUU	0442114-F	THK	DLU900
+FRU900L-40	BEARING	UFL02	0439312-F	EUNSUNG	DLU900
+FRU900L-41	BEARING	#6900ZZ	No	NKS	DLU900
+FRU900L-42	BEARING	#6011ZZ	0441985-F	NKS	DLU900
+FRU900L-43	BEARING	#698ZZ	No	NKS	DLU900
+FRU900L-44	BEARING	#6001ZZ	0378921-F	NKS	DLU900
+FRU900L-45	BEARING	#6202ZZ	0378919-F	NKS	DLU900
+FRU900L-46	BEARING NUT	AN01	0442026-F	NKS	DLU900
+FRU900L-47	SUCTION PAD	Ø15	0439315-F	KIST	DLU900
+FRU900L-47_1	SUCTION PAD	Ø15	0439315-F	KIST	DLU900
+FRU900L-48	SUCTION PAD	Ø20	0439316-F	KIST	DLU900
+FRU900L-48_1	SUCTION PAD	Ø20	0439316-F	KIST	DLU900
+FRU900L-52	CASTER	TP4030R-01-HDP	0442200-F	TRIOPINES	DLU900
+FRU900L-53	AIR HOSE	BASE LINE 2t-2M	0442032-F	NORRES	DLU900
+FRU900L-54	HINGE	HPB6070	0442098-F	BRAMA	DLU900
+FRU900L-55	HOLE C-RING	Ø90	0442147-F	BMI	DLU900
+FRU900L-56	BANDO	Ø60	0442146-F	BMI	DLU900
+FRU900L-57	ROLLER	1.7UC.JBO.LAD Φ40 STS Tube EL=665	0441987-F	INTERROLL	DLU900
+FRU900L-59	TOUCH SCREEN	AST3301-B1-D24	0430329-F	PROFACE	DLU900
+FRU900L-59_1	TOUCH SCREEN	PFXGP4301TAD	0466964-F	PROFACE	DLU900
+FRU900L-59_2	TOUCH SCREEN	PFXGM4301TAD	0466964-F	PROFACE	DLU900
+FRU900L-60	PLC-CPU	A1SJHCPU	0430331-F	MITSUBISHI	DLU900
+FRU900L-60-1	PLC-CPU	Q00UJCPU	No	MITSUBISHI	DLU900
+FRU900L-60-2	PLC-CPU	Q01UCPU	No	MITSUBISHI	DLU900
+FRU900L-61	INPUT 64	A1SX42	0430319-F	MITSUBISHI	DLU900
+FRU900L-61-1	INPUT 64	QX42	0430319-F	MITSUBISHI	DLU900
+FRU900L-62	OUTPUT 64	A1SY42P	0450924-F	MITSUBISHI	DLU900
+FRU900L-62-1	OUTPUT 64	QY42P	0450924-F	MITSUBISHI	DLU900
+FRU900L-63	POSITION MODULE	A1SD75P2-S3	0439329-F	MITSUBISHI	DLU900
+FRU900L-63-1	POSITION MODULE	QD77MS2	0439329-F	MITSUBISHI	DLU900
+FRU900L-64	CC-LINK	A1SJ61BT11	0436355-F	MITSUBISHI	DLU900
+FRU900L-64-1	CC-LINK	QJ61BT11N	0436355-F	MITSUBISHI	DLU900
+FRU900L-65	AD75P1S3-MRJ2S CABLE	AD75-C20J2S	0442025-F	SAMWON	DLU900
+FRU900L-65-1	AD75P1S3-MRJ3S CABLE	AD75-C20J3S	0442025-F	SAMWON	DLU900
+FRU900L-66	ENCORDER CABLE	MR-JCCBL7M-H	0442125-F	SAMWON	DLU900
+FRU900L-66_1	ENCORDER CABLE	MR-J3ENCBL7M--A2-H	0458073-F	SAMWON	DLU900
+FRU900L-67	ENCORDER CABLE	MR-JCCBL7M-L	0442126-F	SAMWON	DLU900
+FRU900L-67_1	ENCORDER CABLE	MR-J3ENCBL7M--A2-L	0458074-F	SAMWON	DLU900
+FRU900L-68	POWER CABLE	MR-PWCNK2-7HB-125	0442132-F	SAMWON	DLU900
+FRU900L-68_1	POWER CABLE	MR-PWS1CBL7M-A2-H	0458083-F	SAMWON	DLU900
+FRU900L-69	POWER CABLE	MR-PWCNK2-7LB-125	0442133-F	SAMWON	DLU900
+FRU900L-69_1	POWER CABLE	MR-PWS1CBL7M-A2-L	0458084-F	SAMWON	DLU900
+FRU900L-70	40P I/O CABLE 0.5m	C40HF-05PB-1	0442047-F	SAMWON	DLU900
+FRU900L-71	40P I/O CABLE 1m	C40HF-10PB-1	0442048-F	SAMWON	DLU900
+FRU900L-72	20P CABLE	MR-J2TBL1M	0442120-F	SAMWON	DLU900
+FRU900L-73	IO BOARD(40P)	TG-1H40S	0442197-F	SAMWON	DLU900
+FRU900L-73-1	IO BOARD(40P)	XTB-40H	0442197-F	SAMWON	DLU900
+FRU900L-74	IO BOARD(20P)	TG-1H20S	0442197-F	SAMWON	DLU900
+FRU900L-74-1	IO BOARD(20P)	XTB-20H	0442197-F	SAMWON	DLU900
+FRU900L-75	IO BOARD(20P)	TG-COM20(20POINT)	0442198-F	SAMWON	DLU900
+FRU900L-75-1	IO BOARD(20P)	TG-COM20PB	0442198-F	SAMWON	DLU900
+FRU900L-76	ELB	EBS-33B/15A 220VAC	0442087-F	LS	DLU900
+FRU900L-76-1	ELB	EBS-33C/15A 220VAC	0442087-F	LS	DLU900
+FRU900L-77	CIRCUIT PROTECTOR	BKM 2P/6A	0442034-F	LS	DLU900
+FRU900L-77-1	CIRCUIT PROTECTOR	LCP32FM-5A	40021854-F	LS	DLU900
+FRU900L-78	CIRCUIT PROTECTOR	BKM 2P/10A	0442035-F	LS	DLU900
+FRU900L-78-1	CIRCUIT PROTECTOR	LCP32FM-10A	40021856-F	LS	DLU900
+FRU900L-79	CIRCUIT PROTECTOR	BKM 3P/10A	0442035-F	LS	DLU900
+FRU900L-79-1	CIRCUIT PROTECTOR	LCP33FM-10A	40021857-F	LS	DLU900
+FRU900L-80	POWER SUPPLY	MSF150-24	0430320-F	SUNTRONIX	DLU900
+FRU900L-80_1	POWER SUPPLY	S8JX-G15024CD	0442163-F	OMRON	DLU900
+FRU900L-81	NOISE FILTER	WYF-S06TD	0430338-F	WOONYOUNG	DLU900
+FRU900L-82	NOISE FILTER	WYF-T10T1-A	0430337-F	WOONYOUNG	DLU900
+FRU900L-83	MAGNETIC CONTACTOR	GMC 12	0430337-F	LS	DLU900
+FRU900L-83-1	MAGNETIC CONTACTOR	LC1D09M7	0430337-F	SCHNEIDER	DLU900
+FRU900L-84	RELAY	HR-710-2PL	0439304-F	KACON	DLU900
+FRU900L-84-1	RELAY	GLY22124	0439304-F	SAMWON	DLU900
+FRU900L-85	RELAY	HR-710-4PL	0439305-F	KACON	DLU900
+FRU900L-85-1	RELAY	GLY42124	0439305-F	SAMWON	DLU900
+FRU900L-86	RELAY SOCKET	KLY2	No	KACON	DLU900
+FRU900L-87	RELAY SOCKET	KLY4	0442107-F	KACON	DLU900
+FRU900L-88	MICRO SENSOR	EE-SX670A	0430335-F	OMRON	DLU900
+FRU900L-89	MICRO SENSOR	EE-SX671A	0430334-F	OMRON	DLU900
+FRU900L-90	SENSOR BRACKET	EE-1001	0430336-F	OMRON	DLU900
+FRU900L-91	PHOTO SENSOR	E3S-LS3N	0430284-F	OMRON	DLU900
+FRU900L-92	PROXIMITY SENSOR	PS17-8DN	0439333-F	AUTONICS	DLU900
+FRU900L-93	PHOTO SENSOR	WT2S-N131	0439334-F	SICK	DLU900
+FRU900L-93_1	PHOTO SENSOR	GTB2S-N451	0439334-F	SICK	DLU900
+FRU900L-94	PHOTO SENSOR	GS20N	0439325-F	TAKEX	DLU900
+FRU900L-95	PHOTO SENSOR	E3Z-T61	0439326-F	OMRON	DLU900
+FRU900L-96	2 PANEL SENSOR	dbk/5/CEE/0/M30 E+S	0442085-F	MICROSONIC	DLU900
+FRU900L-98	SAFETY DOOR S/W	AMS-38B	0439322-F	AMSECO	DLU900
+FRU900L-99	POWER ON S/W	K22-27G-RF	0442104-F	KACON	DLU900
+FRU900L-100	POWER OFF S/W	K22-27R-RF	0442168-F	KACON	DLU900
+FRU900L-101	KEY S/W	B25-61	0442031-F	KACON	DLU900
+FRU900L-102	EMERGENCY S/W	K22-81R	0442105-F	KACON	DLU900
+FRU900L-103	PB S/W	K22-21G	0442102-F	KACON	DLU900
+FRU900L-104	PB S/W	K22-21R	0442103-F	KACON	DLU900
+FRU900L-105	EMERGENCY S/W COVER	KEG15Y	0442106-F	KACON	DLU900
+FRU900L-106	FUSE HOLDER	KF15A1(10A/250V AC)	0439323-F	KACON	DLU900
+FRU900L-107	FUSE	10A	0439324-F	BMI	DLU900
+FRU900L-108	TOWER LAMP	ST56EL-3-DC24V	0430296-F	Q-Light	DLU900
+FRU900L-109	BUZZER	KH-403D-24	0378984-F	KOINO	DLU900
+FRU900L-110	TEMPERATURE CONTROLLER	1TS-050L(0℃~50℃)	0442004-F	YOUNG JIN	DLU900
+FRU900L-111	COOL FAN	A2V12C25T-1	0442023-F	WOONYOUNG	DLU900
+FRU900L-112	COOL FAN COVER	PLASTEC	0442148-F	WOONYOUNG	DLU900
+FRU900L-113	OUTLET	NCP2-22210	0442144-F	WINNERS	DLU900
+FRU900L-114	TERMINAL BLOCK	KTB1-03004	0379003-F	KACON	DLU900
+FRU900L-115	JOINT BOX	SG-TB-6P	0442189-F	SEGI	DLU900
+FRU900L-116	JOINT BOX	SG-TB-10P	0442186-F	SEGI	DLU900
+FRU900L-117	JOINT BOX	SG-TB-15P	0442187-F	SEGI	DLU900
+FRU900L-118	USB CABLE	USB CABLE 1M	0442205-F	BMI	DLU900
+FRU900L-119	GEARHEAD	S7KA25B	0442160-F	SPG	DLU900
+FRU900L-120	AIR CYLINDER	CDQ2WB20-KRC0131-30D-A73	0378889-F	SMC	DLU900
+FRU900L-121	AIR CYLINDER	CQ2WB20-KRC0132-30D	0378890-F	SMC	DLU900
+FRU900L-122	LM GUIDE	MSB15E2SS-570L	0442141-F	PMI	DLU900
+FRU900L-123	20P CABLE	MR-J2TBL2M	0442121-F	SAMWON	DLU900
+FRU900L-124	PHOTO SENSOR	HPJ-T21	0378989-F	YAMATAKE	DLU900
+FRU900L-125	CONDENSOR	450V 6.0uF	0442013-F	DAE DONG	DLU900
+FRU900L-126	CONDENSOR	450V 1.5uF	0442011-F	DAE DONG	DLU900
+FRU900L-127	SUCTION PAD	Ø40	0439317-F	SOLVAC	DLU900
+FRU900L-128	INDUCTION MOTOR	S9I40GTH	0442167-F	SPG	DLU900
+FRU900L-129	GEARHEAD	S9CHB9	0442166-F	SPG	DLU900
+FRU900L-130	AIR CYLINDER	CDQ2KB20-10D-A93L	0442071-F	SMC	DLU900
+FRU900L-131	AIR CYLINDER	CQ2KB20-10D	0451223-F	SMC	DLU900
+FRU900L-132	MAGNETIC CONTACTOR	MGS3010P-15AC	0442118-F	GAON	DLU900
+FRU900L-133	PHOTO SENSOR	PZ-G 42N	0442152-F	KEYENCE	DLU900
+FRU900L-134	FIBER AMP	E3X-A11	0451221-F	OMRON	DLU900
+FRU900L-138	SERVO BREAK CABLE	MR-BKS1CBL5M-A1-H	0458070-F	SAMWON	DLU900
+FRU900L-139	SERVO BREAK CABLE	MR-BKS1CBL9M-A1-H	0458071-F	SAMWON	DLU900
+FRU900D-1	LM GUIDE	MSA15S2SS-400L	0442139-F	PMI	DLU900
+FRU900D-1_1	LM GUIDE	BGXH15BN2UU+400	0450932-F	STAF	DLU900
+FRU900D-1_2	LM GUIDE	H15R2UU + 400	0450932-F	Won Shaft	DLU900
+FRU900D-2	LM RAIL	FEK25_1680L	0442089-F	FRANKE	DLU900
+FRU900D-2_1	LM RAIL	S25R4uu+1680	no	Won Shaft	DLU900
+FRU900D-3	LM BLOCK	FEK25_Block	0442090-F	FRANKE	DLU900
+FRU900D-3_1	LM BLOCK	S25R	no	Won Shaft	DLU900
+FRU900D-4	LM RAIL	R2035 105 31,356	0442154-F	REXROTH	DLU900
+FRU900D-4_1	LM RAIL	BGXS15BN + 356	0451219-F	STAF	DLU900
+FRU900D-4_2	LM RAIL	S25R2UU + 356	0451219-F	Won Shaft	DLU900
+FRU900D-5	LM BLOCK	R2032 195 10	0442153-F	REXROTH	DLU900
+FRU900D-5_1	LM BLOCK	BGXS15BN	0450934-F	STAF	DLU900
+FRU900D-5_2	LM BLOCK	S25R	0450934-F	Won Shaft	DLU900
+FRU900D-6	BALL SCREW	GE1520AS-BALR-0600	0450933-F	KURODA	DLU900
+FRU900D-6_1	BALL SCREW	HIR1520TC-0600	0450933-F	ISSOKU	DLU900
+FRU900D-7	BALL SCREW	GTR2020AC5T-1000	0442095-F	ISSOKU	DLU900
+FRU900D-7_1	BALL SCREW	HIR2020TC5T-1100	0442095-F	ISSOKU	DLU900
+FRU900D-8	BALL SCREW	BTK1208-2.6ZZ+300L	0430321-F	THK	DLU900
+FRU900D-9	SERVO MOTOR	HC-KFS043	0421840-F	MITSUBISHI	DLU900
+FRU900D-9-1	SERVO MOTOR	HF-KP43	0458067-F	MITSUBISHI	DLU900
+FRU900D-9-2	SERVO MOTOR	HG-KN43	0458067-F	MITSUBISHI	DLU900
+FRU900D-10	SERVO MOTOR	HC-KFS043BK	0421841-F	MITSUBISHI	DLU900
+FRU900D-10-1	SERVO MOTOR	HF-KP43B	0458068-F	MITSUBISHI	DLU900
+FRU900D-10-2	SERVO MOTOR	HG-KN43B	0458068-F	MITSUBISHI	DLU900
+FRU900D-11	SERVO DRIVE	MR-J2S-40A	0430317-F	MITSUBISHI	DLU900
+FRU900D-11-1	SERVO DRIVE	MR-J3-40A	0458076-F	MITSUBISHI	DLU900
+FRU900D-11-2	SERVO DRIVE	MR-JE-40B	0458076-F	MITSUBISHI	DLU900
+FRU900D-12	STEPPING MOTOR	A8K-M566	0430315-F	AUTONICS	DLU900
+FRU900D-12_ 1	SERVO MOTOR	HG-KN13	no	MITSUBISHI	DLU900
+FRU900D-13	STEPPING DRIVE	MD5-HF14	0430316-F	AUTONICS	DLU900
+FRU900D-13_1	SERVO MOTOR	ME-JE-10B	no	MITSUBISHI	DLU900
+FRU900D-14	INDUCTION MOTOR	S9I40GTH	0442167-F	SPG	DLU900
+FRU900D-15	REDUCER	S9KB9BH	0442170-F	SPG	DLU900
+FRU900D-16	CYLINDER	CXSM10-20-Z73L	0451226-F	SMC	DLU900
+FRU900D-17	EJECTOR	ZL112-E-25	0378804-F	SMC	DLU900
+FRU900D-17_1	EJECTOR	ZL112-DNL	0430339-F	SMC	DLU900
+FRU900D-18	SOLENOIDE VALVE	SY5120-5G-01	0378877-F	SMC	DLU900
+FRU900D-18_1	SOLENOIDE VALVE	SY5120-5LZ-01	0378877-F	SMC	DLU900
+FRU900D-19	MANIFOLD	SS5Y5-20-2	0442193-F	SSEC	DLU900
+FRU900D-20	FILTER REGULATER	AW4000-04BDG	0378898-F	SMC	DLU900
+FRU900D-21	SUPPORT UNIT	EK8	no	THK	DLU900
+FRU900D-22	SUPPORT UNIT	FK15	0442092-F	THK	DLU900
+FRU900D-23	CASTER	CKZK75-H	0442076-F	MISUMI	DLU900
+FRU900D-25	SHAFT HOLD	KSF10	0442109-F	KASCO	DLU900
+FRU900D-26	LINEAR BUSH	SH10LUU	0442190-F	THK	DLU900
+FRU900D-27	BEARING	UFL-02	0439312-F	EUNSUNG	DLU900
+FRU900D-28	BEARING	#6802ZZ	no	NKS	DLU900
+FRU900D-29	BEARING	#6001ZZ	0378921-F	NKS	DLU900
+FRU900D-30	BEARING	#6002ZZ	0439307-F	NKS	DLU900
+FRU900D-31	BEARING	#6306ZZ	0441986-F	NKS	DLU900
+FRU900D-32	LOCK NUT	RN12	0442156-F	NKS	DLU900
+FRU900D-33	TIMING BELT	12.5-S5M-(75)-375G	0439318-F	MITSUBOSHI	DLU900
+FRU900D-34	TIMING BELT	18-S5M-(85)-350G	0441992-F	MITSUBOSHI	DLU900
+FRU900D-35	TIMING BELT	9-S3M-(62)-186G	0421844-F	MITSUBOSHI	DLU900
+FRU900D-36	TIMING BELT	109L075	0439319-F	MITSUBOSHI	DLU900
+FRU900D-37	HINGE	HPB6070	0442098-F	BRAMA	DLU900
+FRU900D-38	DOOR HANDLE	A-87-1-Silver	0442024-F	TAKIGEN	DLU900
+FRU900D-39	CABLE_VEYOR	CP036E055R70-38Link	0442079-F	CPSYSTEM	DLU900
+FRU900D-39_1	CABLE_VEYOR	NSB028E-55-R66-47Link	0442079-F	CPS	DLU900
+FRU900D-39_2	CABLE_VEYOR	NSB028CR-55-R50-47Link	0459501A-F	CPS	DLU900
+FRU900D-39_3	CABLE_VEYOR	NSB028E-55-R66-37Link	0459501A-F	CPS	DLU900
+FRU900D-40	CABLE_VEYOR	CP036E055R70-44Link	0442080-F	CPSYSTEM	DLU900
+FRU900D-40_1	CABLE_VEYOR	NSB028E-55-R66-53Link	0442080-F	CPS	DLU900
+FRU900D-40_2	CABLE_VEYOR	NSB028CR-55-R50-53Link	0459502A-F	CPS	DLU900
+FRU900D-40_3	CABLE_VEYOR	NSB028E-55-R66-37Link	0459502A-F	CPS	DLU900
+FRU900D-41	CABLE_VEYOR	SB28E035R66-21Link	0442177-F	CPSYSTEM	DLU900
+FRU900D-41_2	CABLE_VEYOR	NSB028CR-35-R50-21Link	0442177-F	CPS	DLU900
+FRU900D-42	CABLE_VEYOR	CDP040-57W-50R-1.5M	0442059-F	KODUST	DLU900
+FRU900D-43	SUCTION PAD	Ø15	0439315-F	KIST	DLU900
+FRU900D-43_1	SUCTION PAD	Ø15	0439315-F	KIST	DLU900
+FRU900D-46	HEPA FILTER UNIT SET	JWFU 1206 set	0442101-F	JIWONG	DLU900
+FRU900D-47	HEPA FILTER	ATF 517UF	0438804-F	JIWONG	DLU900
+FRU900D-48	FREE FILTER	JWP441	0438805-F	JIWONG	DLU900
+FRU900D-49	TOUCH SCREEN	AST3301-S1-D24	0430313-F	PRO FACE	DLU900
+FRU900D-49_1	TOUCH SCREEN	PFXGP4301TAD	0466964-F	PRO FACE	DLU900
+FRU900D-49_2	TOUCH SCREEN	PFXGM4301TAD	0466964-F	PROFACE	DLU900
+FRU900D-50	PLC-CPU	A2USH-S1 CPU	0442021-F	MITSUBISHI	DLU900
+FRU900D-50_1	PLC-CPU	Q03UDCPU	0442021-F	MITSUBISHI	DLU900
+FRU900D-51	PLC-BASE	A1S38B	0442014-F	MITSUBISHI	DLU900
+FRU900D-51_1	PLC-BASE	Q38B	no	MITSUBISHI	DLU900
+FRU900D-52	PLC-POWER	A1S61PN	0442016-F	MITSUBISHI	DLU900
+FRU900D-52_1	PLC-POWER	Q61P	0442016-F	MITSUBISHI	DLU900
+FRU900D-53	INPUT 64	A1SX42	0430319-F	MITSUBISHI	DLU900
+FRU900D-53_1	INPUT 64	QX42	0430319-F	MITSUBISHI	DLU900
+FRU900D-54	OUTPUT 64	A1SY42P	0450924-F	MITSUBISHI	DLU900
+FRU900D-54_1	OUTPUT 64	QY42P	0450924-F	MITSUBISHI	DLU900
+FRU900D-55	INPUT 32	A1SX41	no	MITSUBISHI	DLU900
+FRU900D-55_1	INPUT 32	QX41	40021847-F	MITSUBISHI	DLU900
+FRU900D-56	OUTPUT 32	A1SY41P	0442018-F	MITSUBISHI	DLU900
+FRU900D-56_1	OUTPUT 32	QY41P	0442018-F	MITSUBISHI	DLU900
+FRU900D-57	POSITION MODULE	A1SD75P3-S3	0439330-F	MITSUBISHI	DLU900
+FRU900D-57_1	POSITION MODULE	QD77MS4	0439330-F	MITSUBISHI	DLU900
+FRU900D-57_2	POSITION MODULE	QD77MS2	0439330-F	MITSUBISHI	DLU900
+FRU900D-58	CC-LINK	A1SJ61BT11	0436355-F	MITSUBISHI	DLU900
+FRU900D-58_1	CC-LINK	QJ61BT11N	0436355-F	MITSUBISHI	DLU900
+FRU900D-59	AD75P1S3-MRJ2S CABLE	AD75-C20J2S	0442025-F	SAMWON	DLU900
+FRU900D-59_1	AD75P1S3-MRJ2S CABLE	AD75-C20J3S	0442025-F	SAMWON	DLU900
+FRU900D-60	SERVO ENCORDER CABLE	MR-JCCBL5M-H	0442123-F	SAMWON	DLU900
+FRU900D-60_1	SERVO ENCORDER CABLE	MR-J3ENCBL5M--A2-H	0460084-F	SAMWON	DLU900
+FRU900D-61	SERVO ENCORDER CABLE	MR-JCCBL9M-H	0442127-F	SAMWON	DLU900
+FRU900D-61_1	SERVO ENCORDER CABLE	MR-J3ENCBL9M--A2-H	0458075-F	SAMWON	DLU900
+FRU900D-62	SERVO ENCORDER CABLE	MR-JCCBL3M-L	0442122-F	SAMWON	DLU900
+FRU900D-62_1	SERVO ENCORDER CABLE	MR-J3ENCBL3M--A2-L	0458072-F	SAMWON	DLU900
+FRU900D-63	SERVO ENCORDER CABLE	MR-JCCBL7M-L	0442126-F	SAMWON	DLU900
+FRU900D-63_1	SERVO ENCORDER CABLE	MR-J3ENCBL7M--A2-L	0458074-F	SAMWON	DLU900
+FRU900D-64	SERVO POWER CABLE	MR-PWCNK2-5HB-125	0442131-F	SAMWON	DLU900
+FRU900D-64_1	SERVO POWER CABLE	MR-PWS1CBL5M-A2-H	0460084-F	SAMWON	DLU900
+FRU900D-65	SERVO POWER CABLE	MR-PWCNK2-9HB-125	0442135-F	SAMWON	DLU900
+FRU900D-65_1	SERVO POWER CABLE	MR-PWS1CBL9M-A2-H	0458075-F	SAMWON	DLU900
+FRU900D-66	SERVO POWER CABLE	MR-PWCNK1-3LS-075	0442128-F	SAMWON	DLU900
+FRU900D-66_1	SERVO POWER CABLE	MR-PWS1CBL3M-A2-L	0458072-F	SAMWON	DLU900
+FRU900D-67	SERVO POWER CABLE	MR-PWCNK1-7LS-075	0442130-F	SAMWON	DLU900
+FRU900D-67_1	SERVO POWER CABLE	MR-PWS1CBL7M-A2-L	0458074-F	SAMWON	DLU900
+FRU900D-68	20P CABLE	MR-J2TBL05M	0442119-F	SAMWON	DLU900
+FRU900D-69	36P CABLE	C36HM-10S	0442042-F	SAMWON	DLU900
+FRU900D-70	CABLE	C37DO-100S	0442045-F	SAMWON	DLU900
+FRU900D-71	40P I/O CABLE 0.5m	C40HF-05PB-1	0442047-F	SAMWON	DLU900
+FRU900D-72	40P I/O CABLE 1m	C40HF-10PB-1	0442048-F	SAMWON	DLU900
+FRU900D-73	40P I/O CABLE 4m	C40HF-40PB-1	0442050-F	SAMWON	DLU900
+FRU900D-74	IO BOARD(40P)	TG-1H40S	0442197-F	SAMWON	DLU900
+FRU900D-74_1	IO BOARD(40P)	XTB-40H	0442197-F	SAMWON	DLU900
+FRU900D-75	IO BOARD(20P)	TG-1H20S	0442196-F	SAMWON	DLU900
+FRU900D-75_1	IO BOARD(20P)	XTB-20H	0442196-F	SAMWON	DLU900
+FRU900D-76	IO BOARD (20P)	TG-COM20	0442198-F	SAMWON	DLU900
+FRU900D-76_1	IO BOARD (20P)	TG-COM20PB	0442198-F	SAMWON	DLU900
+FRU900D-77	ELB	EBS-33B /15A 220VAC	0442087-F	LS	DLU900
+FRU900D-77_1	ELB	EBS-33FB-30A 220VAC	0442087-F	LS	DLU900
+FRU900D-78	CIRCUIT PROTECTOR	BKM 2P/6A	0442034-F	LS	DLU900
+FRU900D-78_1	CIRCUIT PROTECTOR	LCP32FM- 5A	no	LS	DLU900
+FRU900D-79	CIRCUIT PROTECTOR	BKM 3P/10A	0442035-F	LS	DLU900
+FRU900D-79_1	CIRCUIT PROTECTOR	LCP33FM-10A	no	LS	DLU900
+FRU900D-80	POWER SUPPLY	MSF150-24	0430320-F	SUNTRONIX	DLU900
+FRU900D-80_1	POWER SUPPLY	S8JX-G15024CD	0442163-F	OMRON	DLU900
+FRU900D-80_2	POWER SUPPLY	S8JX-G30024CD	no	OMRON	DLU900
+FRU900D-81	NOISE FILTER	WYF-S06TD	0430338-F	WOONYOUNG	DLU900
+FRU900D-82	NOISE FILTER	WYF-T10T1-A	0430337-F	WOONYOUNG	DLU900
+FRU900D-83	MAGNETIC CONTACTOR	GMC 12	no	LS	DLU900
+FRU900D-83_1	MAGNETIC CONTACTOR	LC1D09M7	40021849-F	SCHNEIDER	DLU900
+FRU900D-84	RELAY	HR-710-2PL	0439304-F	KACON	DLU900
+FRU900D-84_1	RELAY	GLY22124	0439304-F	SAMWON	DLU900
+FRU900D-85	RELAY	HR-710-4PL	0439305-F	KACON	DLU900
+FRU900D-85_1	RELAY	GLY42124	0439305-F	SAMWON	DLU900
+FRU900D-86	RELAY SOCKET	KLY2	no	KACON	DLU900
+FRU900D-87	RELAY SOCKET	KLY4	0442107-F	KACON	DLU900
+FRU900D-88	RELAY	R4T-YC	0442155-F	SAMWON	DLU900
+FRU900D-89	MICRO SENSOR	EE-SX671A	0430334-F	OMRON	DLU900
+FRU900D-90	MICRO SENSOR SOCKET	EE-1001	0430336-F	OMRON	DLU900
+FRU900D-91	PHOTO SENSOR	E3S-LS3N	0430284-F	OMRON	DLU900
+FRU900D-92	PHOTO SENSOR	WTV4-3N1341	0439327-F	SICK	DLU900
+FRU900D-93	PHOTO SENSOR	E3T-SL11	0430294-F	OMRON	DLU900
+FRU900D-94	SAFETY SENSOR	PSEN2.1P-30 (L-Type:1)	0430295-F	PILZ	DLU900
+FRU900D-95	PROXIMITY SENSOR	PS17-8DNU	0430285-F	AUTONICS	DLU900
+FRU900D-96	INVERTER	VS-MINI J1000 0.4KW	0442206-F	YASKAWA	DLU900
+FRU900D-97	POWER ON S/W	K22-27G-RF	0442104-F	KACON	DLU900
+FRU900D-98	POWER OFF S/W	K22-27R-RF	0442168-F	KACON	DLU900
+FRU900D-99	KEY SWITCH	B25-61K	0442031-F	KACON	DLU900
+FRU900D-100	EMERGENCY S/W	K22-81R	0442105-F	KACON	DLU900
+FRU900D-101	EMERGENCY S/W COVER	KEG15Y	0442106-F	KACON	DLU900
+FRU900D-102	FUSE HOLDER	KF15A1(10A/250V AC)	0439323-F	KACON	DLU900
+FRU900D-103	FUSE	10A	0439324-F	BMI	DLU900
+FRU900D-104	TOWER LAMP	ST56EL-3-DC24V	0430296-F	Q-LIGHT	DLU900
+FRU900D-105	YELLOW LAMP	FL20WX1	0439302-F	CHO YANG	DLU900
+FRU900D-105_1	YELLOW LAMP	LED	no	CHO YANG	DLU900
+FRU900D-106	BUZZER	KH-403D-24	0378984-F	KOINO	DLU900
+FRU900D-107	TEMPERATURE CONTROLLER	1TS-050L	0442004-F	YOUNG JIN	DLU900
+FRU900D-108	COOL FAN	A2V12C25T-1	0442023-F	WOONYOUNG	DLU900
+FRU900D-109	COOL FAN COVER	PLASTEC	0442148-F	WOONYOUNG	DLU900
+FRU900D-110	OUTLET	NCP2-22210	0442144-F	WINNERS	DLU900
+FRU900D-111	JOINT BOX	SG-TB-10P	0442186-F	SEGI	DLU900
+FRU900D-112	JOINT BOX	SG-TB-15P	0442187-F	SEGI	DLU900
+FRU900D-113	TERMINAL BLOCK	KTB1-03004	0379003-F	KACON	DLU900
+FRU900D-114	USB CABLE	USB CABLE 1M	0442205-F	BMI	DLU900
+FRU900D-115	BALL SCREW	GIR2040TC5T-1100	0442094-F	GURODA	DLU900
+FRU900D-116	BALL SCREW	BTK1006-2.6ZZ+300L	0442038-F	THK	DLU900
+FRU900D-117	CYLINDER	CXSJM6-10D-A93	0442083-F	SMC	DLU900
+FRU900D-118	EJECTOR	ZU07S	0442209-F	SMC	DLU900
+FRU900D-119	EJECTOR	ZPRS-06-B5	0442208-F	SMC	DLU900
+FRU900D-120	MANIFOLD	SS5Y5-20-6	0442194-F	SSEC	DLU900
+FRU900D-121	FILTER REGULATER	AW3000-04BDG	0378899-F	SMC	DLU900
+FRU900D-122	TIMING BELT	18-S5M-(85)-425G	0421842-F	MITSUBOSHI	DLU900
+FRU900D-123	DOOR HANDLE	HSB-170	0430286-F	BRAMA	DLU900
+FRU900D-124	CABLE_VEYOR	CP036E035R70-34Link	0442077-F	CPSYSTEM	DLU900
+FRU900D-125	CABLE_VEYOR	CP036E035R70-44Link	0442078-F	CPSYSTEM	DLU900
+FRU900D-126	PLC-CPU	A1SJHCPU	0440114-F	MITSUBISHI	DLU900
+FRU900D-127	20P CABLE	MR-J2TBL1M	0442120-F	SAMWON	DLU900
+FRU900D-128	36P CABLE	C36HM-20S	0442044-F	SAMWON	DLU900
+FRU900D-129	PHOTO SENSOR	WT2-N131	0442207-F	SICK	DLU900
+FRU900D-130	PROXIMITY SENSOR	E2K-F10MC1	no	OMRON	DLU900
+FRU900D-131	COOL FAN	A2V12C25T-1	0442023-F	WOONYOUNG	DLU900
+FRU900D-132	SUCTION PAD	Ø40	0439317-F	SOLVAC	DLU900
+FRU900D-133	Cylinder Leader S/W	D-A73	0394622-F	SMC	DLU900
+FRU900D-134	Cylinder Leader S/W	D-Z79	0442086-F	SMC	DLU900
+FRU900D-138	MAGNETIC CONTACTOR	MGS3010P-15AC	0442118-F	GAON	DLU900
+FRU900D-139	GREASE	AFE-CA	0439313-F	THK	DLU900
+FRU900D-142	SUCTION PAD	Ø10 (VP10BS)	0459879-F	PISCO	DLU900
+FRU900D-143	Loading grip cable 5.0m	14Px 0.34 Cable(Step Sensor)	0460090-F	Helukabel & BMI	DLU900
+FRU900D-144	Unloading grip cable 4.5m	14Px 0.34 Cable(Step Sensor)	0460087-F	Helukabel & BMI	DLU900
+FRU900D-145	Stepping  sensor cable 5.0m(load)	7Px0.5 Cable(Step Motor)	0459510A-F	Helukabel & BMI	DLU900
+FRU900D-146	Stepping  sensor cable4.5m(unload)	7Px0.5 Cable(Step Motor)	0459509A-F	Helukabel & BMI	DLU900
+FRU900D-147	Stepping Motor cable 4.5m(load)	8Px0.25 Cable(Servo Sensor)	0459507A-F	Helukabel & BMI	DLU900
+FRU900D-148	Stepping Motor cable4.0m(unload)	8Px0.25 Cable(Servo Sensor)	0459504A-F	Helukabel & BMI	DLU900
+FRU900D-156	SERVO BREAK CABLE	MR-BKS1CBL5M-A1-H	0458070-F	SAMWON	DLU900
+FRU900D-157	SERVO BREAK CABLE	MR-BKS1CBL9M-A1-H	0458071-F	SAMWON	DLU900
+FRU900F-1	MOTOR	S9R40GBH-ES12	0442173-F	SPG	DLU900
+FRU900F-1_1	INDUCTION MOTOR	S9I60GTH	0442173-F	SPG	DLU900
+FRU900F-1_2	INDUCTION MOTOR	S9I40GTH	0442167-F	SPG	DLU900
+FRU900F-2	REDUCER	S9KC9BH	0442172-F	SPG	DLU900
+FRU900F-2-1	REDUCER	S9KB9BH	0442170-F	SPG	DLU900
+FRU900F-3	ROTARY ACTUATIOR	CDRA1BS100-180C	0442075-F	SMC	DLU900
+FRU900F-4	AIR CYLINDER	CDQ2B20-35D-A93L	0442068-F	SMC	DLU900
+FRU900F-5	SOLENOID VALVE	SY5120-5G-01	0378877-F	SMC	DLU900
+FRU900F-5-1	SOLENOID VALVE	SY5120-5LZ-01	0378877-F	SMC	DLU900
+FRU900F-6	SOLENOID VALVE	SY5520-5G-01	0378892-F	SMC	DLU900
+FRU900F-7	MANIFOLD	SS5Y5-20-2	0442193-F	SSEC	DLU900
+FRU900F-7_1	MANIFOLD	SS5Y5-20-6	0442194-F	SSEC	DLU900
+FRU900F-8	SHOCK ABSORBER	KMA20-16B	0442108-F	KOBA	DLU900
+FRU900F-9	LINEAR BUSH	LMK12UU	0442110-F	THK	DLU900
+FRU900F-10	CHAIN	#35-450L	0451228-F	DONGBO	DLU900
+FRU900F-11	BEARING	#6000ZZ	No	KBC	DLU900
+FRU900F-12	BEARING	#6001ZZ	0378921-F	KBC	DLU900
+FRU900F-13	BEARING	UFL-00	0439308-F	EUNSUNG	DLU900
+FRU900F-14	JIB BEARING	UCFC-209	0442201-F	JIB	DLU900
+FRU900F-15	SPEED CONTROL	SRB-02	0439335-F	SPG	DLU900
+FRU900F-16	CABLEVEYOR	CDP028-50W-1.5M-TYPE1	0442057-F	KODUCT	DLU900
+FRU900F-17	HINGE	HPB6070	0442098-F	BRAMA	DLU900
+FRU900F-19	RELAY	HR-710-2PL	0439304-F	KACON	DLU900
+FRU900F-20	RELAY SOCKET	KLY2	No	KACON	DLU900
+FRU900F-21	PHOTO SENSOR	E3S-LS3N	0430284-F	OMRON	DLU900
+FRU900F-22	PROXIMITY SENSOR	PS17-8DN	0439333-F	AUTONICS	DLU900
+FRU900F-23	EMERGENCY S/W	K22-81R	0442105-F	KACON	DLU900
+FRU900F-24	EMERGENCY S/W COVER	KEG15Y	0442106-F	KACON	DLU900
+FRU900F-25	JOINT BOX	SG-TB-10P	0442186-F	SEGI	DLU900
+FRU900F-26	JOINT BOX	SG-TB-6P	0442189-F	SEGI	DLU900
+FRU900F-27	INVERTER	VS-MINI J1000 0.4KW	0442206-F	YASKAWA	DLU900
+FRU900H-1	ROBOT	MS126-A40-W0800-N20	0442136-F	MECAPION	DLU900
+FRU900H-2	SERVO MOTOR	HC-KFS043	0421840-F	MITSUBISHI	DLU900
+FRU900H-2-1	SERVO MOTOR	HF-KP43	0458067-F	MITSUBISHI	DLU900
+FRU900H-2-2	SERVO MOTOR	HG-KN43	0458067-F	MITSUBISHI	DLU900
+FRU900H-3	SERVO DRIVE	MR-J2S-40A	0430317-F	MITSUBISHI	DLU900
+FRU900H-3-1	SERVO DRIVE	MR-J3-40A	0458076-F	MITSUBISHI	DLU900
+FRU900H-3-2	SERVO DRIVE	MR-JE-40B	0458076-F	MITSUBISHI	DLU900
+FRU900H-4	MOTOR	S9R40GBH-S12	0442174-F	SPG	DLU900
+FRU900H-4_1	MOTOR	S9I40GTH	0442167-F	SPG	DLU900
+FRU900H-5	REDUCER	S9KB9BH	0442170-F	SPG	DLU900
+FRU900H-6	MOTOR	S9I90GTH-E	0442169-F	SPG	DLU900
+FRU900H-7	GEAR HEAD	S9KC12.5BH-S	0442171-F	SPG	DLU900
+FRU900H-8	STEPPING MOTOR	A8K-M566	0430315-F	AUTONICS	DLU900
+FRU900H-9	STEPPING DRIVE	MD5-HF14	0430316-F	AUTONICS	DLU900
+FRU900H-10	REGULATOR	AW3000-03BDG	0378899-F	SMC	DLU900
+FRU900H-11	CYLINDER	CDM2B40-100A-C733L	0442053-F	SMC	DLU900
+FRU900H-12	CYLINDER	CDJ2B16-30	0442052-F	SMC	DLU900
+FRU900H-13	SOLENOIDE VALVE	SY5120-5G-01	0378877-F	SMC	DLU900
+FRU900H-13-1	SOLENOIDE VALVE	SY5120-5LZ-01	0378877-F	SMC	DLU900
+FRU900H-14	MANIFOLD	SS5Y5-20-4	0378895-F	SMC	DLU900
+FRU900H-15	FLOATING JOINT	TJF40	0378911-F	TPC	DLU900
+FRU900H-16	LM RAIL	MSA-15S-340mm	0442140-F	PMI	DLU900
+FRU900H-16_2	LM RAIL	H15R + 340	0442140-F	WON SHAFT	DLU900
+FRU900H-17	LM BLOCK	MSA-15S	0442138-F	PMI	DLU900
+FRU900H-17_2	LM BLOCK	H15R	0442138-F	WON SHAFT	DLU900
+FRU900H-18	LM RAIL	SBI15HL-356	0442179-F	SBC	DLU900
+FRU900H-18_1	LM RAIL	BGXS15BN + 356	0451219-F	STAF	DLU900
+FRU900H-18_2	LM RAIL	S15R + 356	0451219-F	WON SHAFT	DLU900
+FRU900H-19	LM BLOCK	SBI15HL	0442178-F	SBC	DLU900
+FRU900H-19_1	LM BLOCK	BGXS15BN	0450934-F	STAF	DLU900
+FRU900H-19_2	LM BLOCK	S15R	0450934-F	WON SHAFT	DLU900
+FRU900H-20	BALL SCREW	BTK1208-2.6ZZ+300L	0430321-F	THK	DLU900
+FRU900H-21	BALL SCREW	RNFT2510-1000mm	0442157-F	NSK	DLU900
+FRU900H-23	BEARING UNIT	UFL-02	0439312-F	EUNSUNG	DLU900
+FRU900H-24	BEARING	SC30uu	0442180-F	THK	DLU900
+FRU900H-25	BEARING	#6004zz	0378917-F	KBC	DLU900
+FRU900H-26	BEARING	#6001zz	0378921-F	KBC	DLU900
+FRU900H-27	BEARING	#698zz	No	KBC	DLU900
+FRU900H-28	CHAIN	#35	0441979-F	DONGBO	DLU900
+FRU900H-29	SUCTION PAD	Ø15	0439315-F	KIST	DLU900
+FRU900H-32	BEARING NUT	AN04	0378916-F	NSK	DLU900
+FRU900H-33	BEARING NUT	AW04	0442027-F	NSK	DLU900
+FRU900H-34	CABLE BEAR	CDP032 W50 (R50)  1.5M	0442057-F	KODUCT	DLU900
+FRU900H-35	SHAFT SUPPORT	SF30	0442184-F	KASCO	DLU900
+FRU900H-36	EJECTOR	ZL112-DNL	0430339-F	SMC	DLU900
+FRU900H-37	SLIDER PACK	FBL35D-559	0442088-F	THK	DLU900
+FRU900H-38	HINGE	HPB6070	0442098-F	BRAMA	DLU900
+FRU900H-39	SUPPORT UNIT	EK8	No	DAESUNG	DLU900
+FRU900H-40	TIMING BELT	9-S3M-(62)-186G	0421844-F	MITSUBOSHI	DLU900
+FRU900H-41	TIMING BELT	124L075	0421839-F	MITSUBOSHI	DLU900
+FRU900H-42	BALL CATCH	HPM-1059	0442099-F	MITSUBOSHI	DLU900
+FRU900H-43	CYLINDER	CDQ2WB20-KRC0131-30D-A73	0378889-F	SMC	DLU900
+FRU900H-44	CYLINDER	CDQ2WB20-KRC0132-30D	0378890-F	SMC	DLU900
+FRU900H-45	AREA SENSOR	BW20-16-320_10 m	0442040-F	AUTONICS	DLU900
+FRU900H-46	RUBBER MAGNET	HXRSL1.5-40	0442100-F	MISUMI	DLU900
+FRU900H-47	TOUCH SCREEN	AST3301-B1-D24	0430329-F	PROFACE	DLU900
+FRU900L-47-1	TOUCH SCREEN	PFXGP4301TAD	0466964-F	PROFACE	DLU900
+FRU900L-47-2	TOUCH SCREEN	PFXGM4301TAD	no	PROFACE	DLU900
+FRU900H-48	PLC-CPU	A1SJHCPU	0430331-F	MITSUBISHI	DLU900
+FRU900H-48-1	PLC-CPU	Q00UJCPU	0430331-F	MITSUBISHI	DLU900
+FRU900H-49	INPUT 64	A1SX42	0430319-F	MITSUBISHI	DLU900
+FRU900H-49-1	INPUT 64	QX42	0430319-F	MITSUBISHI	DLU900
+FRU900H-50	OUTPUT 64	A1SY42P	0450924-F	MITSUBISHI	DLU900
+FRU900H-50-1	OUTPUT 64	QY42P	0450924-F	MITSUBISHI	DLU900
+FRU900H-51	POSITION MODULE	A1SD75P2-S3	0439329-F	MITSUBISHI	DLU900
+FRU900H-51-1	POSITION MODULE	QD77MS2	0439329-F	MITSUBISHI	DLU900
+FRU900H-52	CC-LINK	A1SJ61BT11	0436355-F	MITSUBISHI	DLU900
+FRU900H-52-1	CC-LINK	QJ61BT11N	0436355-F	MITSUBISHI	DLU900
+FRU900H-53	36P CABLE	C36HM-20S	0442044-F	SAMWON	DLU900
+FRU900H-54	AD75P1S3-MRJ2S CABLE	AD75-C20J2S	0442025-F	SAMWON	DLU900
+FRU900H-54-1	AD75P1S3-MRJ3S CABLE	AD75-C20J3S	0442025-F	SAMWON	DLU900
+FRU900H-55	ENCORDER CABLE	MR-JCCBL5M-L	0442124-F	SAMWON	DLU900
+FRU900H-55-1	SERVO ENCORDER CABLE	MR-J3ENCBL5M--A2-L	0442124-F	SAMWON	DLU900
+FRU900H-56	POWER CABLE	MR-PWCNK1-5LS-075	0442129-F	SAMWON	DLU900
+FRU900H-56-1	SERVO POWER CABLE	MR-PWS1CBL5M-A2-L	0442129-F	SAMWON	DLU900
+FRU900H-57	LIMIT CABLE	MXR-SEN-5M-L	0442143-F	SAMWON	DLU900
+FRU900H-58	40P I/O CABLE 0.5m	C40HF-05PB-1	0442047-F	SAMWON	DLU900
+FRU900H-59	40P I/O CABLE 1m	C40HF-10PB-1	0442048-F	SAMWON	DLU900
+FRU900H-60	20P CABLE	MR-J2TBL1M	0442120-F	SAMWON	DLU900
+FRU900H-61	IO BOARD(40P)	TG-1H40S	0442197-F	SAMWON	DLU900
+FRU900H-61-1	IO BOARD(40P)	XTB-40H	0442197-F	SAMWON	DLU900
+FRU900H-62	IO BOARD(20P)	TG-1H20S	0442196-F	SAMWON	DLU900
+FRU900H-62-1	IO BOARD(20P)	XTB-20H	0442196-F	SAMWON	DLU900
+FRU900H-63	IO BOARD(20P)	TG-COM20	0442198-F	SAMWON	DLU900
+FRU900H-63-1	IO BOARD(20P)	TG-COM20PB	0442198-F	SAMWON	DLU900
+FRU900H-64	ELB	EBS-33B/15A 220VAC	0442087-F	LS	DLU900
+FRU900H-64-1	ELB	EBS-33FB-30A 220VAC	0442087-F	LS	DLU900
+FRU900H-65	CIRCUIT PROTECTOR	BKM 2P/6A	0442034-F	LS	DLU900
+FRU900H-65_1	CIRCUIT PROTECTOR	LCP32FM-5A	0442034-F	LS	DLU900
+FRU900H-66	CIRCUIT PROTECTOR	BKM 2P/10A	0442035-F	LS	DLU900
+FRU900H-66_1	CIRCUIT PROTECTOR	LCP32FM-10A	0442035-F	LS	DLU900
+FRU900H-67	CIRCUIT PROTECTOR	BKM 3P/10A	0442035-F	LS	DLU900
+FRU900H-67_1	CIRCUIT PROTECTOR	LCP33FM-10A	0442035-F	LS	DLU900
+FRU900H-68	POWER SUPPLY	MSF150-24	0430320-F	SUNTRONIX	DLU900
+FRU900H-68-1	POWER SUPPLY	S8JX-G15024CD	0442163-F	OMRON	DLU900
+FRU900H-69	INVERTER	VS-MINI J1000 0.4KW	0442206-F	YASKAWA	DLU900
+FRU900H-70	NOISE FILTER	WYF-T10T1-A	0430338-F	WOONYOUNG	DLU900
+FRU900H-71	NOISE FILTER	WYF-S06TD	0430337-F	WOONYOUNG	DLU900
+FRU900H-72	MAGNETIC CONTACTOR	GMC 12	No	LS	DLU900
+FRU900H-72-1	MAGNETIC CONTACTOR	LC1D09M7	No	SCHNEIDER	DLU900
+FRU900H-73	RELAY	HR-710-2PL	0439304-F	KACON	DLU900
+FRU900H-74	RELAY	GLY22124	0439304-F	SAMWON	DLU900
+FRU900H-75	RELAY	HR-710-4PL	0439305-F	KACON	DLU900
+FRU900H-76	RELAY	GLY42124	0439305-F	SAMWON	DLU900
+FRU900H-77	MICRO SENSOR	EE-SX670A	0430335-F	OMRON	DLU900
+FRU900H-78	MICRO SENSOR	EE-SX672A	No	OMRON	DLU900
+FRU900H-79	SENSOR BRACKET	EE-1001	0430336-F	OMRON	DLU900
+FRU900H-80	PHOTO SENSOR	E3S-LS3N	0430284-F	OMRON	DLU900
+FRU900H-81	PROXIMITY SENSOR	PS17-8DN	0439333-F	AUTONICS	DLU900
+FRU900H-82	SAFETY DOOR S/W	AMS-38B	0439322-F	AMSECO	DLU900
+FRU900H-83	PHOTO SENSOR	E3T-SL11	0430294-F	OMRON	DLU900
+FRU900H-84	PHOTO SENSOR	HPJ-T21	0378989-F	YAMATAKE	DLU900
+FRU900H-85	2-PANEL SENSOR	dbk/5/CEE/0/M30 E+S	0442085-F	MICROSONIC	DLU900
+FRU900H-86	SPEED CONTROL	SRB02	0439335-F	SPG	DLU900
+FRU900H-87	POWER ON S/W	K22-27G-RF	0442104-F	KACON	DLU900
+FRU900H-88	POWER OFF S/W	K22-27R-RF	0442168-F	KACON	DLU900
+FRU900H-89	KEY SWITCH	B25-61K	0442031-F	KACON	DLU900
+FRU900H-90	EMERGENCY S/W	K22-81R	0442105-F	KACON	DLU900
+FRU900H-91	PB S/W	K22-21G	0442102-F	KACON	DLU900
+FRU900H-92	PB S/W	K22-21R	0442103-F	KACON	DLU900
+FRU900H-93	EMERGENCY S/W COVER	KEG15Y	0442106-F	KACON	DLU900
+FRU900H-94	FUSE HOLDER	KF15A1(10A/250V AC)	0442106-F	KACON	DLU900
+FRU900H-95	FUSE	10A	0439323-F	BMI	DLU900
+FRU900H-96	BUZZER	KH-403D-24	0378984-F	KOINO	DLU900
+FRU900H-97	TOWER LAMP	ST56EL-3-DC24V	0430296-F	Q-LIGHT	DLU900
+FRU900H-98	TEMPERATURE CONTROLLER	1TS-050L(0℃~50℃)	0442004-F	YOUNG JIN	DLU900
+FRU900H-99	COOL FAN	A2V12C25T-1	0442023-F	WOONYOUNG	DLU900
+FRU900H-100	COOL FAN COVER	PLASTEC	0442148-F	WOONYOUNG	DLU900
+FRU900H-101	OUTLET	NCP2-22210	0442144-F	WINNERS	DLU900
+FRU900H-102	TERMINAL BLOCK	KTB1-03004	0379003-F	KACON	DLU900
+FRU900H-103	JOINT BOX	SG-TB-6P	0442189-F	SEGI	DLU900
+FRU900H-104	JOINT BOX	SG-TB-10P	0442186-F	SEGI	DLU900
+FRU900H-105	JOINT BOX	SG-TB-15P	0442187-F	SEGI	DLU900
+FRU900H-106	USB CABLE	USB CABLE 1M	0442205-F	BMI	DLU900
+FRU900H-107	ROBOT	MS092-B40(4B)-W150-N10	40021850-F	LS	DLU900
+FRU900H-108	SERVO MOTOR	HF-KN43B	40021851-F	MITSUBISHI	DLU900
+FRU900H-109	SERVO DRIVE	MR-JE-40A	40021853-F	MITSUBISHI	DLU900
+`;
+
+// 自動載入內嵌 BMI 資料
+try {
+  bmiData = parseTxt(BMI_RAW, 'bmi');
+  bmiLoaded = true;
+  mergeCustomBmi();
+} catch(err) {
+  console.error('BMI auto load failed', err);
+}
+
+// ── 啟動 ──
+initLDI();
+updateFavCount();
+
+// 還原「新增料號」面板的展開／收合狀態（預設收合，使用者展開過一次後會記住）
+try {
+  const savedCollapsed = localStorage.getItem('adminPanelCollapsed');
+  if (savedCollapsed === '0') {
+    toggleAdminPanel(true); // 展開
+  }
+} catch (e) { /* no-op，維持 HTML 預設的收合狀態 */ }
+
+render();
+</script>
+
+<script>
+// ── 料號驗證 ──
+function validatePN(pn) {
+  if (!pn) return '請輸入料號';
+  if (pn.length < 2) return '料號至少需要 2 個字元';
+  if (pn.length > 60) return '料號過長（最多 60 字元）';
+  // 允許英數字、空白、常見符號：- _ . / # ，禁止其他特殊符號（避免破壞搜尋/儲存格式）
+  if (!/^[A-Za-z0-9\u4e00-\u9fff\s\-_.\/#]+$/.test(pn)) {
+    return '料號含有不支援的特殊字元（僅允許英數字、中文與 - _ . / #）';
+  }
+  return null; // 通過驗證
+}
+
+function showFieldError(inputId, errorId, msg) {
+  const input = document.getElementById(inputId);
+  const err = document.getElementById(errorId);
+  if (input) input.classList.add('input-error');
+  if (err) {
+    err.textContent = '⚠️ ' + msg;
+    err.classList.add('show');
+  }
+}
+
+function clearFieldError(inputId) {
+  const input = document.getElementById(inputId);
+  const err = document.getElementById(inputId + 'Error');
+  if (input) input.classList.remove('input-error');
+  if (err) err.classList.remove('show');
+}
+
+function addCustomPart(){
+ clearFieldError('newPN');
+
+ const pn=document.getElementById('newPN').value.trim();
+ const name=document.getElementById('newName').value.trim();
+ const desc=document.getElementById('newDesc').value.trim();
+ const model=document.getElementById('newModel').value.trim();
+ const typeRadio = document.querySelector('input[name="newPartType"]:checked');
+ const src = typeRadio ? typeRadio.value : 'ldi';
+
+ const pnError = validatePN(pn);
+ if (pnError) {
+   showFieldError('newPN', 'newPNError', pnError);
+   document.getElementById('newPN').focus();
+   return;
+ }
+
+ let parts = getCustomParts();
+
+ // 檢查是否重複：同時比對自訂清單，以及內建的 LDI / BMI 原始資料庫
+ const dupInCustom = parts.some(p => p.src === src && p.pn.toUpperCase() === pn.toUpperCase());
+ const builtinPool = src === 'ldi' ? ldiData : bmiData;
+ const dupInBuiltin = builtinPool.some(r => !r.isCustom && r.pn.toUpperCase() === pn.toUpperCase());
+
+ if (dupInCustom) {
+   showFieldError('newPN', 'newPNError', `該料號已存在於${src === 'ldi' ? 'LDI' : 'BMI'}自訂清單中`);
+   document.getElementById('newPN').focus();
+   return;
+ }
+ if (dupInBuiltin) {
+   showFieldError('newPN', 'newPNError', `該料號已存在於${src === 'ldi' ? 'LDI' : 'BMI'}內建資料庫中，請改用編輯或確認料號是否正確`);
+   document.getElementById('newPN').focus();
+   return;
+ }
+
+ const newPart = { pn, name, desc, model, src, isCustom: true };
+ parts.push(newPart);
+ saveCustomPartsList(parts);
+
+ // 立即併入目前的資料集並重新渲染，畫面馬上看得到
+ if (src === 'ldi') {
+   ldiData.push({
+     pn, alias: name, desc, catalog: '', orbotech: '', mfr: '',
+     model: model || 'All', src: 'ldi', isCustom: true,
+     _low: (pn+' '+name+' '+desc+' '+model).toLowerCase()
+   });
+   document.getElementById('ldiCount').textContent = ldiData.length;
+ } else {
+   bmiData.push({
+     pn, alias: '', desc: desc || name, catalog: '', orbotech: '', mfr: '',
+     model: model || 'DLU900', src: 'bmi', isCustom: true,
+     _low: (pn+' '+(desc||name)+' '+model).toLowerCase()
+   });
+   document.getElementById('bmiCount').textContent = bmiData.length;
+ }
+ updateAllCount();
+
+ // 清空輸入框
+ document.getElementById('newPN').value = '';
+ document.getElementById('newName').value = '';
+ document.getElementById('newDesc').value = '';
+ document.getElementById('newModel').value = '';
+ clearFieldError('newPN');
+
+ showToast('✅ 新增成功，重新整理後仍會保留');
+ render();
+}
+
+// ── 開啟編輯 Modal ──
+function openEditModal(src, pn) {
+  const parts = getCustomParts();
+  const part = parts.find(p => p.src === src && p.pn === pn);
+  if (!part) {
+    showToast('❌ 找不到該自訂料號');
+    return;
+  }
+  document.getElementById('editOrigPn').value = part.pn;
+  document.getElementById('editOrigSrc').value = part.src;
+  document.getElementById('editPN').value = part.pn;
+  document.getElementById('editName').value = part.name || '';
+  document.getElementById('editDesc').value = part.desc || '';
+  document.getElementById('editModel').value = part.model || '';
+  document.getElementById('editNameLabel').textContent = src === 'bmi' ? '描述補充 (非必填)' : '名稱/別名';
+  clearFieldError('editDesc');
+  document.getElementById('editModal').classList.add('show');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('show');
+}
+
+// ── 儲存編輯後的自訂料號 ──
+function saveEditPart() {
+  clearFieldError('editDesc');
+
+  const origPn = document.getElementById('editOrigPn').value;
+  const origSrc = document.getElementById('editOrigSrc').value;
+  const name = document.getElementById('editName').value.trim();
+  const desc = document.getElementById('editDesc').value.trim();
+  const model = document.getElementById('editModel').value.trim();
+
+  if (!desc) {
+    showFieldError('editDesc', 'editDescError', '請輸入描述');
+    document.getElementById('editDesc').focus();
+    return;
+  }
+
+  let parts = getCustomParts();
+  const idx = parts.findIndex(p => p.src === origSrc && p.pn === origPn);
+  if (idx === -1) {
+    showToast('❌ 更新失敗：找不到原資料');
+    return;
+  }
+  parts[idx] = { pn: origPn, name, desc, model, src: origSrc, isCustom: true };
+  saveCustomPartsList(parts);
+
+  // 重新從頭建立 ldiData / bmiData 的自訂部分，確保畫面與儲存資料同步
+  rebuildDataWithCustomParts();
+
+  closeEditModal();
+  showToast('✅ 已更新自訂料號');
+  render();
+}
+
+// ── 通用確認 Dialog（取代原生 confirm，回傳 Promise<boolean>） ──
+function showConfirm(text, opts = {}) {
+  return new Promise(resolve => {
+    const modal = document.getElementById('confirmModal');
+    document.getElementById('confirmText').innerHTML = text;
+    document.getElementById('confirmIcon').textContent = opts.icon || '⚠️';
+    const okBtn = document.getElementById('confirmOkBtn');
+    const cancelBtn = document.getElementById('confirmCancelBtn');
+    okBtn.textContent = opts.okText || '確定';
+    cancelBtn.textContent = opts.cancelText || '取消';
+
+    // 清掉舊的事件監聽器（用 clone 取代避免重複綁定）
+    const newOk = okBtn.cloneNode(true);
+    const newCancel = cancelBtn.cloneNode(true);
+    okBtn.parentNode.replaceChild(newOk, okBtn);
+    cancelBtn.parentNode.replaceChild(newCancel, cancelBtn);
+
+    const close = result => {
+      modal.classList.remove('show');
+      resolve(result);
+    };
+    newOk.addEventListener('click', () => close(true));
+    newCancel.addEventListener('click', () => close(false));
+    modal.classList.add('show');
+  });
+}
+
+// ── 刪除自訂料號 ──
+async function deleteCustomPart(src, pn) {
+  const ok = await showConfirm(`確定要刪除自訂料號<br><b>「${escHtml(pn)}」</b>嗎？<br>此動作無法復原。`, {
+    icon: '🗑️', okText: '確定刪除', cancelText: '取消'
+  });
+  if (!ok) return;
+
+  let parts = getCustomParts();
+  const filtered = parts.filter(p => !(p.src === src && p.pn === pn));
+  saveCustomPartsList(filtered);
+
+  // 同步移除對應的收藏紀錄，避免殘留指向不存在料號的垃圾資料
+  let favs = getFavorites();
+  const favFiltered = favs.filter(f => !(f.src === src && f.pn === pn));
+  if (favFiltered.length !== favs.length) {
+    saveFavorites(favFiltered);
+    updateFavCount();
+  }
+
+  rebuildDataWithCustomParts();
+
+  showToast('🗑️ 自訂料號已刪除');
+  render();
+}
+
+// ── 依目前 localStorage 內容重建 ldiData / bmiData 的自訂部分 ──
+function rebuildDataWithCustomParts() {
+  // LDI：保留原始內嵌資料，移除舊的自訂項目，重新加入最新的自訂項目
+  const baseLdi = parseTxt(LDI_RAW, 'ldi');
+  const customParts = getCustomParts();
+  const customLdi = customParts
+    .filter(p => p.src === 'ldi')
+    .map(p => ({
+      pn: p.pn, alias: p.name || '', desc: p.desc || '', catalog: '', orbotech: '', mfr: '',
+      model: p.model || 'All', src: 'ldi', isCustom: true,
+      _low: (p.pn + ' ' + (p.name||'') + ' ' + (p.desc||'') + ' ' + (p.model||'')).toLowerCase()
+    }));
+  ldiData = [...baseLdi, ...customLdi];
+  document.getElementById('ldiCount').textContent = ldiData.length;
+
+  // BMI：移除舊的自訂項目，重新加入最新的自訂項目（保留目前已載入的基礎 BMI 資料）
+  bmiData = bmiData.filter(r => !r.isCustom);
+  const customBmi = customParts
+    .filter(p => p.src === 'bmi')
+    .map(p => ({
+      pn: p.pn, alias: '', desc: p.desc || p.name || '', catalog: '', orbotech: '', mfr: '',
+      model: p.model || 'DLU900', src: 'bmi', isCustom: true,
+      _low: (p.pn + ' ' + (p.desc||p.name||'') + ' ' + (p.model||'')).toLowerCase()
+    }));
+  bmiData = [...bmiData, ...customBmi];
+  document.getElementById('bmiCount').textContent = bmiData.length;
+
+  updateAllCount();
+}
+
+// ── 匯出自訂料號為 JSON 檔 ──
+function exportCustomParts() {
+  const parts = getCustomParts();
+  if (parts.length === 0) {
+    showToast('⚠️ 目前沒有自訂料號可匯出');
+    return;
+  }
+
+  const payload = {
+    type: 'LDI_BMI_customParts',
+    exportedAt: new Date().toISOString(),
+    count: parts.length,
+    parts: parts
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dateStr = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `自訂料號備份_${dateStr}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast(`✅ 已匯出 ${parts.length} 筆自訂料號`);
+}
+
+// ── 匯入自訂料號 JSON 檔 ──
+function importCustomParts(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    let payload;
+    try {
+      payload = JSON.parse(ev.target.result);
+    } catch (err) {
+      showToast('❌ 檔案格式錯誤，無法解析 JSON');
+      event.target.value = '';
+      return;
+    }
+
+    // 相容兩種格式：{parts:[...]} 或直接是陣列 [...]
+    const incoming = Array.isArray(payload) ? payload : (payload.parts || []);
+    if (!Array.isArray(incoming) || incoming.length === 0) {
+      showToast('❌ 檔案內容沒有有效的自訂料號資料');
+      event.target.value = '';
+      return;
+    }
+
+    // 驗證每筆資料的基本欄位
+    const valid = incoming.filter(p => p && typeof p.pn === 'string' && p.pn.trim() &&
+      (p.src === 'ldi' || p.src === 'bmi'));
+    if (valid.length === 0) {
+      showToast('❌ 檔案內沒有符合格式的料號（需含 pn 與 src 欄位）');
+      event.target.value = '';
+      return;
+    }
+
+    const existing = getCustomParts();
+    let addedCount = 0, updatedCount = 0, skippedCount = 0, builtinSkipCount = 0;
+
+    // 詢問匯入策略
+    const overwrite = await showConfirm(
+      `找到 <b>${valid.length}</b> 筆自訂料號。<br><br>` +
+      `「覆蓋更新」：已存在的料號將被取代<br>` +
+      `「略過已存在」：只新增不存在的料號`,
+      { icon: '📥', okText: '覆蓋更新', cancelText: '略過已存在' }
+    );
+    const mode = overwrite ? 'overwrite' : 'skip';
+
+    valid.forEach(p => {
+      // 先檢查是否跟內建 LDI/BMI 資料庫撞名，撞名的一律略過（內建資料不可被自訂料號覆蓋）
+      const builtinPool = p.src === 'ldi' ? ldiData : bmiData;
+      const dupInBuiltin = builtinPool.some(r => !r.isCustom && r.pn.toUpperCase() === p.pn.toUpperCase());
+      if (dupInBuiltin) {
+        builtinSkipCount++;
+        return;
+      }
+
+      const idx = existing.findIndex(e => e.src === p.src && e.pn.toUpperCase() === p.pn.toUpperCase());
+      const cleanPart = {
+        pn: p.pn, name: p.name || '', desc: p.desc || '',
+        model: p.model || '', src: p.src, isCustom: true
+      };
+      if (idx === -1) {
+        existing.push(cleanPart);
+        addedCount++;
+      } else if (mode === 'overwrite') {
+        existing[idx] = cleanPart;
+        updatedCount++;
+      } else {
+        skippedCount++;
+      }
+    });
+
+    saveCustomPartsList(existing);
+    rebuildDataWithCustomParts();
+    render();
+
+    let msg = `✅ 匯入完成：新增 ${addedCount} 筆`;
+    if (updatedCount > 0) msg += `，更新 ${updatedCount} 筆`;
+    if (skippedCount > 0) msg += `，略過 ${skippedCount} 筆（自訂清單已存在）`;
+    if (builtinSkipCount > 0) msg += `，略過 ${builtinSkipCount} 筆（與內建資料庫撞名）`;
+    showToast(msg);
+
+    event.target.value = '';
+  };
+  reader.onerror = () => {
+    showToast('❌ 讀取檔案失敗');
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+</script>
+</body>
+
+</html>
